@@ -296,6 +296,9 @@ body.senza-testi .didascalia, body.senza-testi #tempo { display: none; }
 #impostazioni .piede { display: flex; align-items: center; gap: calc(var(--u) * 1.6); margin-top: calc(var(--u) * 2); }
 #impostazioni .piede .nota-imp { flex: 1; font-size: .85em; opacity: .65; }
 
+/* ---------- schermo verticale (unità: qui conta la larghezza) ---------- */
+body.verticale { --u: min(.5vh, 1vw); --t: var(--u); --my: 3vh; }
+
 /* ---------- telefono ---------- */
 body.telefono { --t: calc(var(--u) * 1.35); }
 body.telefono #tempo { display: none; }
@@ -307,14 +310,53 @@ body.telefono .cap-frase { max-width: 60vw; }
 body.telefono #avvio .nota { display: none; }
 #avvio .nota-tocco { display: none; font-size: calc(var(--t) * 2.4); opacity: .8; line-height: 1.5; max-width: 90vw; }
 body.telefono #avvio .nota-tocco { display: block; }
-#gira { display: none; }
-@media (orientation: portrait) {
-  body.telefono #gira { display: flex; position: fixed; inset: 0; z-index: 50; flex-direction: column; align-items: center; justify-content: center; gap: 4vw; padding: 8vw; text-align: center;
-    background: radial-gradient(ellipse at center, #1a2c22 0%, #0a110e 75%); font-size: 5.4vw; font-weight: 800; line-height: 1.35; }
-  #gira .icona { font-size: 22vw; animation: gira-tel 2.4s ease-in-out infinite; }
-  #gira small { font-size: 4vw; font-weight: 600; opacity: .75; }
-}
-@keyframes gira-tel { 0%, 25% { transform: rotate(0); } 55%, 85% { transform: rotate(-90deg); } 100% { transform: rotate(0); } }
+/* pannello musica col dito: comandi più grandi */
+body.telefono #impostazioni .scheda { max-height: 96vh; padding: calc(var(--u) * 2.4) calc(var(--u) * 3.2); }
+body.telefono #impostazioni button { font-size: calc(var(--t) * 2.4); padding: calc(var(--t) * .9) calc(var(--t) * 2.2); }
+body.telefono #impostazioni button.tondo { width: calc(var(--t) * 5.4); height: calc(var(--t) * 5.4); padding: 0; font-size: calc(var(--t) * 2); }
+body.telefono #impostazioni input[type=checkbox], body.telefono #impostazioni input[type=radio] { width: calc(var(--t) * 3.4); height: calc(var(--t) * 3.4); }
+body.telefono #impostazioni select { font-size: calc(var(--t) * 2.3); max-width: 100%; }
+
+/* ---------- schermo verticale: foto sopra e testi sotto, cose in colonna ---------- */
+.capitolo .cornice { position: absolute; inset: 0; overflow: hidden; }
+body.verticale #tempo { display: none; }
+body.verticale #avvio .disco { --d: calc(var(--u) * 36); }
+body.verticale #avvio .titolone { font-size: calc(var(--u) * 12); }
+body.verticale .intro .disco { --d: calc(var(--u) * 40); }
+body.verticale .outro .disco { --d: calc(var(--u) * 34); }
+body.verticale .statistiche { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 4) calc(var(--u) * 4); }
+body.verticale .didascalia { bottom: var(--my); max-width: calc(100vw - 2 * var(--mx)); flex-direction: column; align-items: flex-start; gap: calc(var(--u) * .4);
+  white-space: normal; border-radius: calc(var(--u) * 3); padding: calc(var(--u) * 1.4) calc(var(--u) * 3); line-height: 1.2; }
+body.verticale .contieni-box { inset: calc(var(--my) + var(--u) * 16) 4vw calc(var(--my) + var(--t) * 16); }
+body.verticale .pannelli { top: calc(var(--my) + var(--u) * 16); bottom: calc(var(--my) + var(--t) * 16); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.15fr 1fr; gap: 2.5vw; }
+body.verticale .pannelli .pannello:first-child, body.verticale .pannelli.n2 .pannello { grid-column: 1 / -1; }
+body.verticale .pannelli.n2 { grid-template-rows: 1fr 1fr; }
+body.verticale .polaroid { width: min(56vw, 30vh); }
+/* capitolo: la copertina sta tutta nella parte alta, i testi sotto */
+body.verticale .capitolo .cornice { bottom: 44%; -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, #000 82%, transparent 100%); }
+body.verticale .capitolo .ombra-sx { background: linear-gradient(0deg, rgba(8,13,11,.92) 0%, rgba(8,13,11,.84) 44%, rgba(8,13,11,.35) 50%, transparent 58%); }
+body.verticale .capitolo .ombra-giu { display: none; }
+body.verticale .capitolo .numerone { font-size: calc(var(--u) * 30); top: calc(var(--my) - var(--u) * 3); }
+body.verticale .capitolo .testo { left: var(--mx); right: var(--mx); width: auto; top: 52%; bottom: calc(var(--my) + var(--u) * 6); }
+body.verticale .capitolo .cap-titolo { font-size: calc(var(--u) * 9); }
+body.verticale .capitolo .cap-data { font-size: calc(var(--u) * 6.4); margin-top: calc(var(--u) * 2.4); }
+body.verticale .cap-frase { max-width: none; }
+body.verticale .minimappa { top: calc(56% - var(--u) * 25); bottom: auto; width: calc(var(--u) * 22); height: calc(var(--u) * 22); }
+/* annuncio: immagine sopra, testi sotto */
+body.verticale .annuncio .split { flex-direction: column; padding-top: calc(var(--my) + var(--u) * 16); }
+body.verticale .annuncio .media { flex: 0 0 min(50vh, max(36vh, calc(100vw / var(--rapporto, 1)))); }
+body.verticale .annuncio .media .contieni-box { inset: 1.5vh 4vw; }
+body.verticale .annuncio .lato { padding: calc(var(--u) * 4) var(--mx) var(--my); }
+body.verticale .annuncio .cap-titolo { font-size: calc(var(--u) * 8.5); }
+/* mappa: cartina in alto, elenco dei cammini sotto */
+body.verticale .mappa { background: radial-gradient(ellipse at 50% 30%, #133246 0%, #0a1a24 55%, #08110e 100%); }
+body.verticale .mappa .velo-sx { background: linear-gradient(180deg, rgba(6,12,10,.75) 0%, transparent 15%, transparent 44%, rgba(6,12,10,.9) 49%, rgba(6,12,10,.95) 100%); }
+body.verticale .mappa .titolo-mappa { width: auto; right: var(--mx); height: calc(var(--u) * 24); }
+body.verticale .mappa .cammini { left: var(--mx); right: var(--mx); width: auto; top: 49%; bottom: var(--my); }
+body.verticale .mappa .cammini .c-data { flex-basis: 4.8em; }
+body.verticale .mappa .cammini .c-titolo { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+body.verticale #impostazioni .piede { flex-wrap: wrap; }
+body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
 </style>
 </head>
 <body>
@@ -346,8 +388,6 @@ body.telefono #avvio .nota-tocco { display: block; }
   <div class="nota-tocco">Tocca a <b>destra</b> per andare avanti, a <b>sinistra</b> per tornare indietro, al <b>centro</b> per la pausa</div>
   <button class="apri-imp" type="button">⚙ Impostazioni musica</button>
 </div>
-
-<div id="gira"><div class="icona">📱</div><div>Gira il telefono in orizzontale</div><small>La presentazione è fatta per lo schermo largo</small></div>
 
 <div id="aiuto">
   <h3>Comandi</h3>
@@ -399,35 +439,11 @@ body.telefono #avvio .nota-tocco { display: block; }
   if (TELEFONO) document.body.classList.add("telefono");
   if (TOCCO || TELEFONO) document.querySelector("#avvio .invito").textContent = "Tocca per iniziare (con musica)";
 
-  // telefono: la presentazione gira dentro un riquadro che resta sempre orizzontale. Se il
-  // telefono è in verticale il riquadro è già ruotato: basta girarlo in mano, e funziona anche
-  // con il blocco della rotazione attivo o nei browser interni delle app (WhatsApp, Instagram…)
-  if (TELEFONO && !params.has("dentro")) {
-    const indirizzo = new URL(location.href);
-    indirizzo.searchParams.set("dentro", "");
-    indirizzo.searchParams.set("telefono", "");
-    document.body.innerHTML = "";
-    const riquadro = document.createElement("iframe");
-    riquadro.src = indirizzo.href;
-    riquadro.allow = "autoplay";
-    riquadro.title = document.title;
-    riquadro.style.cssText = "position:fixed;left:0;top:0;border:0;margin:0;transform-origin:0 0;background:#0a110e";
-    document.body.appendChild(riquadro);
-    const dimensiona = () => {
-      const W = innerWidth, H = innerHeight;
-      if (H > W) {   // verticale: riquadro largo H e alto W, ruotato di 90°
-        riquadro.style.width = H + "px"; riquadro.style.height = W + "px";
-        riquadro.style.transform = `translateX(${W}px) rotate(90deg)`;
-      } else {
-        riquadro.style.width = W + "px"; riquadro.style.height = H + "px";
-        riquadro.style.transform = "none";
-      }
-    };
-    dimensiona();
-    addEventListener("resize", dimensiona);
-    addEventListener("orientationchange", () => setTimeout(dimensiona, 300));
-    return;
-  }
+  // schermo verticale (telefono in mano, tablet): impaginazione in colonna, foto sopra e testi
+  // sotto. Se si gira lo schermo, la slide in corso si ricostruisce (vedi in fondo)
+  const VERTICALE = matchMedia("(orientation: portrait)");
+  let verticale = VERTICALE.matches;
+  document.body.classList.toggle("verticale", verticale);
   const VELOCE = params.has("veloce");
   const K = VELOCE ? 0.12 : 1;              // fattore durata (prove rapide)
   let leggero = params.has("leggero");
@@ -498,6 +514,16 @@ body.telefono #avvio .nota-tocco { display: block; }
     const b = MESI_INTERI[i].slice(0, 3);
     return w[0] === w[0].toUpperCase() ? b[0].toUpperCase() + b.slice(1) : b;
   });
+
+  // quanti pixel vale un'unità CSS (es. "var(--t)") in questo momento
+  function pxDi(unita) {
+    const p = el("div");
+    p.style.cssText = `position:absolute;visibility:hidden;width:calc(${unita} * 100)`;
+    document.body.appendChild(p);
+    const v = p.getBoundingClientRect().width / 100;
+    p.remove();
+    return v;
+  }
 
   function adatta(nodo, maxAltezza) {
     if (!nodo) return;
@@ -606,7 +632,10 @@ body.telefono #avvio .nota-tocco { display: block; }
 
   function mosaico() {
     const box = el("div", "mosaico");
-    const n = 7, perColonna = 6;
+    // in verticale meno colonne; foto sufficienti a coprire l'altezza mentre scorrono
+    const n = verticale ? 4 : 7;
+    const altFoto = innerWidth * 1.04 / n * 1.25;
+    const perColonna = Math.max(6, Math.ceil(innerHeight * 1.3 / altFoto) + 1);
     const scelte = [...tutteFoto].sort(() => Math.random() - .5).slice(0, n * perColonna);
     for (let c = 0; c < n; c++) {
       const col = el("div", "colonna" + (c % 2 ? " giu" : ""));
@@ -631,7 +660,7 @@ body.telefono #avvio .nota-tocco { display: block; }
   // impronte che camminano verso destra lungo il fondo della slide
   function impronte(ritardo = 1.2, n = 10) {
     const box = el("div", "impronte");
-    const x0 = 7, x1 = 66, y0 = 90, y1 = 85.5;              // in vw / vh
+    const [x0, x1, y0, y1] = verticale ? [10, 78, 96.8, 95.2] : [7, 66, 90, 85.5];   // in vw / vh
     const ang = Math.atan2((y1 - y0) * innerHeight / 100, (x1 - x0) * innerWidth / 100) * 180 / Math.PI;
     for (let i = 0; i < n; i++) {
       const t = i / (n - 1);
@@ -724,29 +753,33 @@ body.telefono #avvio .nota-tocco { display: block; }
         lista.classList.remove("misura");
       };
 
-      // inquadrature: tutta l'Italia, poi zoom sulle zone (nella parte destra dello schermo)
-      const W = innerWidth, H = innerHeight, asp = H / W;
-      function inquadra(minX, minY, bw, bh, fx0, fx1) {
-        let vbW = bw / (fx1 - fx0), vbH = vbW * asp;
-        if (bh > vbH * .78) { vbH = bh / .78; vbW = vbH / asp; }
-        const x = minX - fx0 * vbW - ((fx1 - fx0) * vbW - bw) / 2;
-        return [x, minY + bh / 2 - vbH / 2, vbW, vbH];
+      // inquadrature: tutta l'Italia, poi zoom sulle zone. La cartina sta a destra dell'elenco,
+      // in verticale sopra. Le zone sono frazioni dello schermo: [x0, x1, y0, y1]
+      const W = innerWidth, H = innerHeight;
+      const AREA = verticale
+        ? { italia: [.04, .96, .16, .46], zone: [.06, .94, .16, .46], etichette: [.02, .98, .15, .48] }
+        : { italia: [.45, .97, .11, .89], zone: [.6, .95, .11, .89], etichette: [.6, .985, .02, .97] };
+      function inquadra(minX, minY, bw, bh, [x0, x1, y0, y1]) {
+        const s = Math.min((x1 - x0) * W / bw, (y1 - y0) * H / bh);   // pixel per unità della cartina
+        const vbW = W / s, vbH = H / s;
+        return [minX + bw / 2 - (x0 + x1) / 2 * vbW, minY + bh / 2 - (y0 + y1) / 2 * vbH, vbW, vbH];
       }
       const [ix, iy, iw, ih] = M.vista_italia;
-      const v0 = inquadra(ix, iy, iw, ih, .45, .97);
+      const v0 = inquadra(ix, iy, iw, ih, AREA.italia);
       const pos = Z.length ? Z.map(z => z.pos) : elenco.map(u => u.pos);
       const xs = pos.map(p => p[0]), ys = pos.map(p => p[1]);
       const pad = 40;
-      const v1 = inquadra(Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) - Math.min(...xs) + 2 * pad, Math.max(...ys) - Math.min(...ys) + 2 * pad, .6, .95);
+      const v1 = inquadra(Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) - Math.min(...xs) + 2 * pad, Math.max(...ys) - Math.min(...ys) + 2 * pad, AREA.zone);
       g.setAttribute("viewBox", v0.join(" "));
       const raggio = n => 12 + 1.5 * (n - 1);
 
       // etichette con il nome delle zone, messe dove non si sovrappongono a niente
       function posizionaEtichette() {
-        const uPx = Math.min(innerHeight / 100, innerWidth * .0075) * (document.body.classList.contains("telefono") ? 1.35 : 1);
+        const uPx = pxDi("var(--t)");
         const pxU = innerHeight / v1[3];
         const fs = 2.5 * uPx / pxU;
-        const lim = [v1[0] + v1[2] * .6, v1[1] + v1[3] * .02, v1[0] + v1[2] * .985, v1[1] + v1[3] * .97];
+        const [ex0, ex1, ey0, ey1] = AREA.etichette;
+        const lim = [v1[0] + v1[2] * ex0, v1[1] + v1[3] * ey0, v1[0] + v1[2] * ex1, v1[1] + v1[3] * ey1];
         const ostacoli = Z.map(z => { const r = raggio(z.uscite) + 3; return [z.pos[0] - r, z.pos[1] - r, z.pos[0] + r, z.pos[1] + r]; });
         const fatte = [];
         const inters = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
@@ -877,9 +910,12 @@ body.telefono #avvio .nota-tocco { display: block; }
     capitolo(s, ctx) {
       const cap = s.cap;
       const d = el("div", "slide capitolo");
+      if (verticale) d.appendChild(sfondo(cap.cover));   // sotto i testi, i colori della copertina
+      const cornice = el("div", "cornice");
       const bg = img(cap.cover, "riempi");
       if (cap.fuoco != null) bg.style.objectPosition = `center ${cap.fuoco}%`;  // persone al centro
-      d.appendChild(bg);
+      cornice.appendChild(bg);
+      d.appendChild(cornice);
       d.appendChild(el("div", "ombra-sx"));
       d.appendChild(el("div", "ombra-giu"));
       d.appendChild(el("div", "numerone", String(s.numero).padStart(2, "0")));
@@ -895,10 +931,10 @@ body.telefono #avvio .nota-tocco { display: block; }
       const mm = minimappa(cap);
       if (mm) d.appendChild(mm);
       ctx.particelle = [PARTICELLE_STAGIONE[STAGIONE(cap.mese)], .45];
-      ctx.ingresso = ["iride", mm ? "84% 76%" : "50% 50%"];
+      ctx.ingresso = ["iride", mm ? (verticale ? "84% 50%" : "84% 76%") : "50% 50%"];   // si apre dalla mini-mappa
       ctx.dopo = () => {
         const tit = t.querySelector(".cap-titolo"), fr = t.querySelector(".cap-frase");
-        adatta(tit, innerHeight * .3);
+        adatta(tit, innerHeight * (verticale ? .2 : .3));
         t.classList.add("misura");
         for (let g = 0; g < 20 && t.scrollHeight > t.clientHeight + 2; g++) {
           if (fr) fr.style.fontSize = parseFloat(getComputedStyle(fr).fontSize) * .93 + "px";
@@ -914,8 +950,9 @@ body.telefono #avvio .nota-tocco { display: block; }
       const m = s.media;
       const d = el("div", "slide foto");
       const r = m.w / m.h;
+      const pieno = verticale ? r <= .62 : r >= 1.5;   // a tutto schermo solo se la forma è simile
       let nodo;
-      if (r >= 1.5) {
+      if (pieno) {
         nodo = img(m.src, "riempi");
         d.appendChild(nodo);
       } else {
@@ -928,14 +965,14 @@ body.telefono #avvio .nota-tocco { display: block; }
       d.appendChild(el("div", "vignetta"));
       d.appendChild(didascalia(s.cap));
       ctx.ingresso = [["scorri", "dissolvi", "zoom"][Math.floor(Math.random() * 3)]];
-      ctx.avvia = () => ctx.anim.push(kenBurns(nodo, s.durata, r >= 1.5 ? 1 : .5));
+      ctx.avvia = () => ctx.anim.push(kenBurns(nodo, s.durata, pieno ? 1 : .5));
       return d;
     },
 
     trittico(s, ctx) {
       const d = el("div", "slide trittico");
       d.appendChild(sfondo(s.media[0].src));
-      const p = el("div", "pannelli");
+      const p = el("div", "pannelli n" + s.media.length);
       const nodi = s.media.map(m => {
         const pan = el("div", "pannello");
         const i = img(m.src);
@@ -953,11 +990,16 @@ body.telefono #avvio .nota-tocco { display: block; }
     polaroid(s, ctx) {
       const d = el("div", "slide polaroid-slide");
       d.appendChild(sfondo(s.media[1] ? s.media[1].src : s.media[0].src));
-      const pos = s.media.length === 3 ? [[25, -8], [50, 4], [75, -3]] : [[36, -6], [64, 5]];
+      // [x %, y %, rotazione]: in fila, oppure in verticale una sotto l'altra, sfalsate
+      const tre = s.media.length === 3;
+      const pos = verticale
+        ? (tre ? [[37, 29, -8], [63, 51, 4], [40, 72, -3]] : [[40, 35, -6], [60, 63, 5]])
+        : (tre ? [[25, 46, -8], [50, 46, 4], [75, 46, -3]] : [[36, 46, -6], [64, 46, 5]]);
       const nodi = s.media.map((m, i) => {
         const card = el("div", "polaroid");
         card.style.left = pos[i][0] + "%";
-        card.style.setProperty("--r", pos[i][1] + "deg");
+        card.style.top = pos[i][1] + "%";
+        card.style.setProperty("--r", pos[i][2] + "deg");
         card.style.animationDelay = (.25 + i * .45) + "s";
         card.style.zIndex = i === 1 ? 3 : 1;
         const f = el("div", "foto");
@@ -999,6 +1041,7 @@ body.telefono #avvio .nota-tocco { display: block; }
       const d = el("div", "slide annuncio");
       const split = el("div", "split");
       const media = el("div", "media");
+      media.style.setProperty("--rapporto", m.w / m.h);   // in verticale l'altezza segue la forma
       if (m.video) {
         const v = el("video");
         v.src = m.src;
@@ -1027,7 +1070,7 @@ body.telefono #avvio .nota-tocco { display: block; }
       split.appendChild(lato);
       d.appendChild(split);
       ctx.ingresso = ["tendina"];
-      ctx.dopo = () => adatta(lato.querySelector(".cap-titolo"), innerHeight * .4);
+      ctx.dopo = () => adatta(lato.querySelector(".cap-titolo"), verticale ? lato.clientHeight * .45 : innerHeight * .4);
       return d;
     },
   };
@@ -1495,7 +1538,7 @@ body.telefono #avvio .nota-tocco { display: block; }
     avviata = true;
     tAvvio = performance.now();
     avvio.classList.add("via");
-    if (!params.has("dentro")) document.documentElement.requestFullscreen?.().catch(() => {});
+    document.documentElement.requestFullscreen?.().catch(() => {});
     Musica.avvia();
     mostra(0);
   }
@@ -1626,6 +1669,16 @@ body.telefono #avvio .nota-tocco { display: block; }
     clearTimeout(tCursore);
     tCursore = setTimeout(() => document.body.classList.add("nascondi-cursore"), 2000);
   });
+
+  // telefono girato (verticale ↔ orizzontale): la slide in corso si rifà con la nuova impaginazione
+  const giraSchermo = () => {
+    if (VERTICALE.matches === verticale) return;
+    verticale = VERTICALE.matches;
+    document.body.classList.toggle("verticale", verticale);
+    if (avviata && indice >= 0) setTimeout(() => mostra(indice), 150);   // a dimensioni assestate
+  };
+  if (VERTICALE.addEventListener) VERTICALE.addEventListener("change", giraSchermo);
+  else VERTICALE.addListener(giraSchermo);
 
   // esposto per le prove dalla console
   window.presentazione = { slides, mostra, musica: Musica, get indice() { return indice; }, get fps() { return window.__fps; } };
