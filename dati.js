@@ -6,15 +6,15 @@ const DATI = {
  "account": "@apiediliberi_",
  "statistiche": [
   {
-   "numero": 20,
+   "numero": 22,
    "testo": "avventure"
   },
   {
-   "numero": 15,
+   "numero": 17,
    "testo": "luoghi"
   },
   {
-   "numero": 428,
+   "numero": 460,
    "testo": "foto"
   },
   {
@@ -34,32 +34,17 @@ const DATI = {
    "cover": "media/2026-01-29_07-01-59_UTC_1.jpg",
    "media": [
     {
-     "src": "media/2026-01-29_07-01-59_UTC_2.jpg",
+     "src": "media/2026-01-29_07-01-59_UTC_3.jpg",
      "w": 1440,
      "h": 1911
     },
     {
-     "src": "media/2026-01-29_07-01-59_UTC_5.jpg",
+     "src": "media/2026-01-29_07-01-59_UTC_10.jpg",
      "w": 1126,
      "h": 1501
     },
     {
-     "src": "media/2026-01-29_07-01-59_UTC_8.jpg",
-     "w": 1126,
-     "h": 1501
-    },
-    {
-     "src": "media/2026-01-29_07-01-59_UTC_11.jpg",
-     "w": 1126,
-     "h": 1501
-    },
-    {
-     "src": "media/2026-01-29_07-01-59_UTC_14.jpg",
-     "w": 1126,
-     "h": 1501
-    },
-    {
-     "src": "media/2026-01-29_07-01-59_UTC_17.jpg",
+     "src": "media/2026-01-29_07-01-59_UTC_13.jpg",
      "w": 1126,
      "h": 1501
     }
@@ -83,29 +68,14 @@ const DATI = {
    "cover": "media/2026-02-01_21-59-24_UTC_1.jpg",
    "media": [
     {
-     "src": "media/2026-02-01_21-59-24_UTC_2.jpg",
-     "w": 1440,
-     "h": 1440
-    },
-    {
      "src": "media/2026-02-01_21-59-24_UTC_4.jpg",
      "w": 1440,
      "h": 1440
     },
     {
-     "src": "media/2026-02-01_21-59-24_UTC_7.jpg",
+     "src": "media/2026-02-01_21-59-24_UTC_11.jpg",
      "w": 1440,
      "h": 1440
-    },
-    {
-     "src": "media/2026-02-01_21-59-24_UTC_9.jpg",
-     "w": 1440,
-     "h": 1440
-    },
-    {
-     "src": "media/storia_2026-02-01_22-01-19_UTC.jpg",
-     "w": 640,
-     "h": 1136
     },
     {
      "src": "media/storia_2026-02-01_22-02-30_UTC.jpg",
@@ -132,32 +102,17 @@ const DATI = {
    "cover": "media/2026-02-17_08-22-08_UTC_1.jpg",
    "media": [
     {
-     "src": "media/2026-02-17_08-22-08_UTC_2.jpg",
-     "w": 1440,
-     "h": 1911
-    },
-    {
      "src": "media/2026-02-17_08-22-08_UTC_6.jpg",
      "w": 1440,
      "h": 1920
     },
     {
-     "src": "media/2026-02-17_08-22-08_UTC_11.jpg",
+     "src": "media/2026-02-17_08-22-08_UTC_9.jpg",
      "w": 1440,
      "h": 1911
     },
     {
-     "src": "media/2026-02-17_08-22-08_UTC_16.jpg",
-     "w": 1440,
-     "h": 1911
-    },
-    {
-     "src": "media/storia_2026-02-14_14-16-23_UTC.jpg",
-     "w": 640,
-     "h": 1136
-    },
-    {
-     "src": "media/storia_2026-02-14_16-10-58_UTC.jpg",
+     "src": "media/storia_2026-02-14_14-31-40_UTC.jpg",
      "w": 1290,
      "h": 2293
     },
@@ -188,24 +143,14 @@ const DATI = {
    "cover": "media/2026-02-22_18-47-23_UTC_1.jpg",
    "media": [
     {
-     "src": "media/2026-02-22_18-47-23_UTC_2.jpg",
-     "w": 1440,
-     "h": 1185
-    },
-    {
-     "src": "media/2026-02-22_18-47-23_UTC_6.jpg",
-     "w": 1440,
-     "h": 1185
-    },
-    {
      "src": "media/2026-02-22_18-47-23_UTC_10.jpg",
      "w": 1440,
      "h": 1185
     },
     {
-     "src": "media/2026-02-22_18-47-23_UTC_14.jpg",
+     "src": "media/2026-02-22_18-47-23_UTC_15.jpg",
      "w": 1440,
-     "h": 1182
+     "h": 1185
     },
     {
      "src": "media/2026-02-22_18-47-23_UTC_18.mp4",
@@ -215,12 +160,7 @@ const DATI = {
      "durata": 14.33
     },
     {
-     "src": "media/storia_2026-02-22_09-28-56_UTC.jpg",
-     "w": 640,
-     "h": 1136
-    },
-    {
-     "src": "media/storia_2026-02-22_14-43-12_UTC.jpg",
+     "src": "media/storia_2026-02-22_10-13-45_UTC.jpg",
      "w": 640,
      "h": 1136
     }
@@ -248,29 +188,14 @@ const DATI = {
      "h": 901
     },
     {
-     "src": "media/2026-03-16_06-19-50_UTC_3.jpg",
-     "w": 1203,
-     "h": 904
-    },
-    {
-     "src": "media/2026-03-16_06-19-50_UTC_5.jpg",
-     "w": 1201,
-     "h": 902
-    },
-    {
-     "src": "media/2026-03-16_06-19-50_UTC_6.jpg",
-     "w": 1203,
+     "src": "media/2026-03-16_06-19-50_UTC_4.jpg",
+     "w": 1200,
      "h": 904
     },
     {
      "src": "media/2026-03-16_06-19-50_UTC_8.jpg",
      "w": 1440,
      "h": 1085
-    },
-    {
-     "src": "media/2026-03-16_06-19-50_UTC_9.jpg",
-     "w": 1200,
-     "h": 901
     }
    ],
    "pos": [
@@ -292,32 +217,17 @@ const DATI = {
    "cover": "media/2026-03-16_08-43-01_UTC_3.jpg",
    "media": [
     {
-     "src": "media/2026-03-16_08-43-01_UTC_1.jpg",
-     "w": 1440,
-     "h": 1920
+     "src": "media/2026-03-16_08-43-01_UTC_20.jpg",
+     "w": 1200,
+     "h": 1600
     },
     {
-     "src": "media/2026-03-16_08-43-01_UTC_11.jpg",
-     "w": 1440,
-     "h": 1920
-    },
-    {
-     "src": "media/2026-03-16_12-57-48_UTC_1.jpg",
-     "w": 1440,
-     "h": 1440
-    },
-    {
-     "src": "media/2026-03-16_12-57-48_UTC_11.jpg",
+     "src": "media/2026-03-16_12-57-48_UTC_7.jpg",
      "w": 1440,
      "h": 1440
     },
     {
      "src": "media/storia_2026-03-14_09-09-37_UTC.jpg",
-     "w": 1290,
-     "h": 2293
-    },
-    {
-     "src": "media/storia_2026-03-14_09-10-40_UTC.jpg",
      "w": 1290,
      "h": 2293
     }
@@ -341,27 +251,12 @@ const DATI = {
    "cover": "media/2026-03-29_20-43-53_UTC_1.jpg",
    "media": [
     {
-     "src": "media/2026-03-29_20-43-53_UTC_2.jpg",
-     "w": 1204,
-     "h": 1601
-    },
-    {
      "src": "media/2026-03-29_20-43-53_UTC_3.jpg",
      "w": 1440,
      "h": 1911
     },
     {
      "src": "media/2026-03-29_20-43-53_UTC_5.jpg",
-     "w": 1440,
-     "h": 1911
-    },
-    {
-     "src": "media/2026-03-29_20-43-53_UTC_6.jpg",
-     "w": 1440,
-     "h": 1911
-    },
-    {
-     "src": "media/2026-03-29_20-43-53_UTC_8.jpg",
      "w": 1440,
      "h": 1911
     },
@@ -389,29 +284,14 @@ const DATI = {
    "cover": "media/2026-03-29_20-56-34_UTC_1.jpg",
    "media": [
     {
-     "src": "media/2026-03-29_20-56-34_UTC_2.jpg",
+     "src": "media/2026-03-29_20-56-34_UTC_6.jpg",
      "w": 1440,
-     "h": 1911
-    },
-    {
-     "src": "media/2026-03-29_20-56-34_UTC_5.jpg",
-     "w": 1440,
-     "h": 1911
+     "h": 1920
     },
     {
      "src": "media/2026-03-29_20-56-34_UTC_8.jpg",
      "w": 1200,
      "h": 1600
-    },
-    {
-     "src": "media/2026-03-29_20-56-34_UTC_11.jpg",
-     "w": 1440,
-     "h": 1911
-    },
-    {
-     "src": "media/storia_2026-03-29_20-58-18_UTC.jpg",
-     "w": 1290,
-     "h": 2293
     },
     {
      "src": "media/storia_2026-03-29_21-00-10_UTC.jpg",
@@ -462,27 +342,12 @@ const DATI = {
      "h": 1920
     },
     {
-     "src": "media/2026-04-08_13-13-47_UTC_6.jpg",
+     "src": "media/2026-04-08_13-13-47_UTC_18.jpg",
      "w": 1440,
      "h": 1920
     },
     {
-     "src": "media/2026-04-08_13-13-47_UTC_11.jpg",
-     "w": 1200,
-     "h": 1600
-    },
-    {
-     "src": "media/2026-04-08_13-13-47_UTC_16.jpg",
-     "w": 1440,
-     "h": 1917
-    },
-    {
-     "src": "media/storia_2026-04-04_11-02-12_UTC.jpg",
-     "w": 640,
-     "h": 1136
-    },
-    {
-     "src": "media/storia_2026-04-04_11-05-31_UTC.jpg",
+     "src": "media/storia_2026-04-05_12-34-17_UTC.jpg",
      "w": 640,
      "h": 1136
     }
@@ -506,32 +371,17 @@ const DATI = {
    "cover": "media/2026-04-13_14-17-58_UTC_1.jpg",
    "media": [
     {
-     "src": "media/2026-04-13_14-17-58_UTC_2.jpg",
+     "src": "media/2026-04-13_14-17-58_UTC_4.jpg",
      "w": 1440,
      "h": 1440
     },
     {
-     "src": "media/2026-04-13_14-17-58_UTC_6.jpg",
+     "src": "media/2026-04-13_14-17-58_UTC_20.jpg",
      "w": 1440,
      "h": 1440
     },
     {
-     "src": "media/2026-04-13_14-17-58_UTC_11.jpg",
-     "w": 1205,
-     "h": 1205
-    },
-    {
-     "src": "media/2026-04-13_14-17-58_UTC_16.jpg",
-     "w": 1205,
-     "h": 1205
-    },
-    {
-     "src": "media/storia_2026-04-11_19-05-58_UTC.jpg",
-     "w": 640,
-     "h": 1136
-    },
-    {
-     "src": "media/storia_2026-04-13_14-25-38_UTC.jpg",
+     "src": "media/storia_2026-04-13_14-21-41_UTC.jpg",
      "w": 1290,
      "h": 2293
     }
@@ -555,32 +405,17 @@ const DATI = {
    "cover": "media/2026-04-20_19-32-50_UTC_1.jpg",
    "media": [
     {
-     "src": "media/2026-04-20_19-32-50_UTC_2.jpg",
+     "src": "media/2026-04-20_19-32-50_UTC_3.jpg",
      "w": 1440,
      "h": 1920
     },
     {
-     "src": "media/2026-04-20_19-32-50_UTC_4.jpg",
+     "src": "media/2026-04-20_19-32-50_UTC_7.jpg",
      "w": 1440,
      "h": 1920
     },
     {
-     "src": "media/2026-04-20_19-32-50_UTC_6.jpg",
-     "w": 1440,
-     "h": 1920
-    },
-    {
-     "src": "media/2026-04-20_19-32-50_UTC_8.jpg",
-     "w": 1440,
-     "h": 1920
-    },
-    {
-     "src": "media/2026-04-20_19-32-50_UTC_10.jpg",
-     "w": 1440,
-     "h": 1920
-    },
-    {
-     "src": "media/2026-04-20_19-32-50_UTC_12.jpg",
+     "src": "media/2026-04-20_19-32-50_UTC_14.jpg",
      "w": 1440,
      "h": 1920
     }
@@ -628,32 +463,17 @@ const DATI = {
    "cover": "media/2026-05-25_15-28-23_UTC_1.jpg",
    "media": [
     {
-     "src": "media/2026-05-25_15-28-23_UTC_2.jpg",
+     "src": "media/2026-05-25_15-28-23_UTC_5.jpg",
+     "w": 1536,
+     "h": 1157
+    },
+    {
+     "src": "media/2026-05-25_15-28-23_UTC_15.jpg",
      "w": 1200,
      "h": 900
     },
     {
-     "src": "media/2026-05-25_15-28-23_UTC_6.jpg",
-     "w": 2084,
-     "h": 1570
-    },
-    {
-     "src": "media/2026-05-25_15-28-23_UTC_11.jpg",
-     "w": 3024,
-     "h": 2278
-    },
-    {
-     "src": "media/2026-05-25_15-28-23_UTC_16.jpg",
-     "w": 4096,
-     "h": 3086
-    },
-    {
-     "src": "media/storia_2026-05-25_08-29-28_UTC.jpg",
-     "w": 1290,
-     "h": 2293
-    },
-    {
-     "src": "media/storia_2026-05-25_08-48-05_UTC.jpg",
+     "src": "media/storia_2026-05-25_08-36-33_UTC.jpg",
      "w": 1290,
      "h": 2293
     }
@@ -677,32 +497,17 @@ const DATI = {
    "cover": "media/2026-05-26_20-50-20_UTC_1.webp",
    "media": [
     {
-     "src": "media/2026-05-26_20-50-20_UTC_2.webp",
+     "src": "media/2026-05-26_20-50-20_UTC_3.webp",
      "w": 1440,
      "h": 1440
     },
     {
-     "src": "media/2026-05-26_20-50-20_UTC_4.webp",
+     "src": "media/2026-05-26_20-50-20_UTC_12.webp",
      "w": 1440,
      "h": 1440
     },
     {
-     "src": "media/2026-05-26_20-50-20_UTC_6.webp",
-     "w": 1440,
-     "h": 1440
-    },
-    {
-     "src": "media/2026-05-26_20-50-20_UTC_9.webp",
-     "w": 1440,
-     "h": 1440
-    },
-    {
-     "src": "media/2026-05-26_20-50-20_UTC_11.webp",
-     "w": 1440,
-     "h": 1440
-    },
-    {
-     "src": "media/2026-05-26_20-50-20_UTC_13.webp",
+     "src": "media/2026-05-26_20-50-20_UTC_15.webp",
      "w": 1440,
      "h": 1440
     }
@@ -726,16 +531,6 @@ const DATI = {
    "cover": "media/2026-06-15_20-12-05_UTC_1.jpg",
    "media": [
     {
-     "src": "media/2026-06-15_20-12-05_UTC_2.jpg",
-     "w": 4096,
-     "h": 3086
-    },
-    {
-     "src": "media/2026-06-15_20-12-05_UTC_6.jpg",
-     "w": 3024,
-     "h": 2278
-    },
-    {
      "src": "media/2026-06-15_20-12-05_UTC_8.mp4",
      "w": 956,
      "h": 720,
@@ -743,22 +538,17 @@ const DATI = {
      "durata": 13.9
     },
     {
-     "src": "media/2026-06-15_20-12-05_UTC_12.jpg",
-     "w": 3072,
-     "h": 2304
+     "src": "media/2026-06-15_20-12-05_UTC_9.jpg",
+     "w": 3024,
+     "h": 2268
     },
     {
-     "src": "media/2026-06-15_20-12-05_UTC_16.jpg",
-     "w": 1130,
-     "h": 851
+     "src": "media/2026-06-15_20-12-05_UTC_17.jpg",
+     "w": 1205,
+     "h": 908
     },
     {
-     "src": "media/storia_2026-06-13_17-34-55_UTC.jpg",
-     "w": 640,
-     "h": 1136
-    },
-    {
-     "src": "media/storia_2026-06-13_17-57-16_UTC.jpg",
+     "src": "media/storia_2026-06-13_17-49-39_UTC.jpg",
      "w": 1290,
      "h": 2293
     }
@@ -782,22 +572,12 @@ const DATI = {
    "cover": "media/2026-07-12_15-40-29_UTC_1.jpg",
    "media": [
     {
-     "src": "media/2026-07-12_15-40-29_UTC_2.jpg",
+     "src": "media/2026-07-12_15-40-29_UTC_4.jpg",
      "w": 2604,
      "h": 3472
     },
     {
-     "src": "media/2026-07-12_15-40-29_UTC_3.jpg",
-     "w": 2604,
-     "h": 3472
-    },
-    {
-     "src": "media/2026-07-12_15-40-29_UTC_5.jpg",
-     "w": 2604,
-     "h": 3472
-    },
-    {
-     "src": "media/2026-07-12_15-40-29_UTC_7.jpg",
+     "src": "media/2026-07-12_15-40-29_UTC_8.jpg",
      "w": 2604,
      "h": 3472
     },
@@ -809,12 +589,7 @@ const DATI = {
      "durata": 9.4
     },
     {
-     "src": "media/storia_2026-07-12_15-43-18_UTC.jpg",
-     "w": 1290,
-     "h": 2293
-    },
-    {
-     "src": "media/storia_2026-07-12_15-44-03_UTC.jpg",
+     "src": "media/storia_2026-07-12_15-44-44_UTC.jpg",
      "w": 1290,
      "h": 2293
     }
@@ -829,6 +604,40 @@ const DATI = {
   },
   {
    "tipo": "uscita",
+   "mese": 7,
+   "data": "18 luglio",
+   "titolo": "Trek e sagra a Tagliacozzo",
+   "luogo": "Tagliacozzo · uno dei borghi più belli d’Italia",
+   "etichetta": "Una squadra di 30 camminatori",
+   "frase": "Culla e scenario di amicizia, sfide, risate, acqua e birra!",
+   "cover": "media/fb_2026-07-18_tagliacozzo_01.jpg",
+   "media": [
+    {
+     "src": "media/fb_2026-07-18_tagliacozzo_02.jpg",
+     "w": 1200,
+     "h": 1600
+    },
+    {
+     "src": "media/fb_2026-07-18_tagliacozzo_03.jpg",
+     "w": 1152,
+     "h": 2048
+    },
+    {
+     "src": "media/fb_2026-07-18_tagliacozzo_09.jpg",
+     "w": 1154,
+     "h": 2048
+    }
+   ],
+   "pos": [
+    984.7,
+    -4207.0
+   ],
+   "fuoco": 68,
+   "zona": "Rifugio Sebastiani e Marsia",
+   "foto_totali": 19
+  },
+  {
+   "tipo": "uscita",
    "mese": 8,
    "data": "1–2 agosto",
    "titolo": "Weekend nella Valle del Sagittario",
@@ -838,9 +647,9 @@ const DATI = {
    "cover": "media/storia_2026-08-02_04-26-17_UTC.jpg",
    "media": [
     {
-     "src": "media/storia_2026-08-01_13-21-33_UTC.jpg",
-     "w": 640,
-     "h": 1136
+     "src": "media/storia_2026-08-02_04-11-23_UTC.jpg",
+     "w": 1170,
+     "h": 2080
     },
     {
      "src": "media/storia_2026-08-02_04-17-43_UTC.mp4",
@@ -850,27 +659,12 @@ const DATI = {
      "durata": 11.28
     },
     {
-     "src": "media/storia_2026-08-02_04-19-43_UTC.jpg",
-     "w": 640,
-     "h": 1136
-    },
-    {
-     "src": "media/storia_2026-08-03_05-47-58_UTC.jpg",
-     "w": 640,
-     "h": 1136
-    },
-    {
      "src": "media/storia_2026-08-03_06-43-01_UTC.jpg",
      "w": 640,
      "h": 1136
     },
     {
-     "src": "media/storia_2026-08-03_06-50-26_UTC.jpg",
-     "w": 1170,
-     "h": 2080
-    },
-    {
-     "src": "media/storia_2026-08-03_15-20-53_UTC.jpg",
+     "src": "media/storia_2026-08-03_16-14-04_UTC.jpg",
      "w": 640,
      "h": 1136
     }
@@ -885,6 +679,40 @@ const DATI = {
   },
   {
    "tipo": "uscita",
+   "mese": 8,
+   "data": "9 agosto",
+   "titolo": "Camminata letteraria",
+   "luogo": "Lago di San Domenico · Villalago",
+   "etichetta": "Notte Bianca del Libro di Villalago",
+   "frase": "Ci sono cammini che finiscono quando si torna indietro. Altri continuano dentro di noi.",
+   "cover": "media/fb_2026-08-09_villalago_01.jpg",
+   "media": [
+    {
+     "src": "media/fb_2026-08-09_villalago_03.jpg",
+     "w": 2048,
+     "h": 1536
+    },
+    {
+     "src": "media/fb_2026-08-09_villalago_05.jpg",
+     "w": 1536,
+     "h": 2048
+    },
+    {
+     "src": "media/fb_2026-08-09_villalago_13.jpg",
+     "w": 1536,
+     "h": 2048
+    }
+   ],
+   "pos": [
+    1027.0,
+    -4195.0
+   ],
+   "fuoco": 62,
+   "zona": "Valle del Sagittario e Monte Godi",
+   "foto_totali": 13
+  },
+  {
+   "tipo": "uscita",
    "mese": 9,
    "data": "Settembre",
    "titolo": "Il Sebastiani d’estate",
@@ -894,17 +722,7 @@ const DATI = {
    "cover": "media/2026-09-20_08-56-37_UTC_1.jpg",
    "media": [
     {
-     "src": "media/2026-09-20_08-56-37_UTC_2.jpg",
-     "w": 1104,
-     "h": 752
-    },
-    {
      "src": "media/2026-09-20_08-56-37_UTC_4.jpg",
-     "w": 1104,
-     "h": 752
-    },
-    {
-     "src": "media/2026-09-20_08-56-37_UTC_7.jpg",
      "w": 1104,
      "h": 752
     },
@@ -914,12 +732,7 @@ const DATI = {
      "h": 752
     },
     {
-     "src": "media/storia_2026-09-20_09-01-22_UTC.jpg",
-     "w": 1290,
-     "h": 2293
-    },
-    {
-     "src": "media/storia_2026-09-20_09-03-21_UTC.jpg",
+     "src": "media/storia_2026-09-20_09-02-19_UTC.jpg",
      "w": 640,
      "h": 1136
     }
@@ -942,29 +755,14 @@ const DATI = {
    "cover": "media/2026-10-05_17-28-50_UTC_1.jpg",
    "media": [
     {
-     "src": "media/2026-10-05_17-28-50_UTC_2.jpg",
-     "w": 1328,
-     "h": 1328
-    },
-    {
-     "src": "media/2026-10-05_17-28-50_UTC_6.jpg",
+     "src": "media/2026-10-05_17-28-50_UTC_3.jpg",
      "w": 1200,
      "h": 1200
     },
     {
-     "src": "media/2026-10-05_17-28-50_UTC_11.jpg",
-     "w": 1200,
-     "h": 1199
-    },
-    {
-     "src": "media/2026-10-05_17-28-50_UTC_16.jpg",
-     "w": 2048,
-     "h": 2048
-    },
-    {
-     "src": "media/storia_2026-10-04_09-00-43_UTC.jpg",
-     "w": 640,
-     "h": 1136
+     "src": "media/2026-10-05_17-28-50_UTC_10.jpg",
+     "w": 1600,
+     "h": 1600
     },
     {
      "src": "media/storia_2026-10-04_12-07-39_UTC.mp4",
@@ -974,9 +772,9 @@ const DATI = {
      "durata": 19.9
     },
     {
-     "src": "media/storia_2026-10-04_12-26-19_UTC.jpg",
-     "w": 1290,
-     "h": 2293
+     "src": "media/storia_2026-10-04_18-32-50_UTC.jpg",
+     "w": 640,
+     "h": 1136
     }
    ],
    "pos": [
@@ -1049,10 +847,10 @@ const DATI = {
     10
    ],
    "breve": "Sebastiani e Marsia",
-   "uscite": 6,
+   "uscite": 7,
    "pos": [
-    991.8,
-    -4211.0
+    990.8,
+    -4210.4
    ]
   },
   {
@@ -1135,11 +933,555 @@ const DATI = {
     8
    ],
    "breve": "Sagittario e Godi",
-   "uscite": 1,
+   "uscite": 2,
    "pos": [
-    1030.0,
-    -4192.0
+    1028.5,
+    -4193.5
    ]
   }
- ]
+ ],
+ "festa": {
+  "immagine": "media/festa_2026-12-13.jpg",
+  "giorno": "2026-12-13",
+  "data": "Domenica 13 dicembre",
+  "luogo": "Monteflavio · Parco dei Monti Lucretili",
+  "etichetta": "La festa dell’associazione",
+  "testo": "Grazie di essere qui: festeggiamo insieme un anno intero a piedi liberi!",
+  "testo_dopo": "Un anno di cammini festeggiato tutti insieme, tra pranzo, musica, brindisi e auguri!",
+  "w": 1680,
+  "h": 944
+ },
+ "anno2027": {
+  "attivita": [
+   {
+    "mese": 1,
+    "data": "16 gennaio",
+    "nota": "sabato",
+    "giorni": 1,
+    "titolo": "Da Pisterzo ad Amaseno",
+    "luogo": "Tappa 10 · traversata",
+    "serie": "regina-camilla",
+    "etichetta": "Cammino della Regina Camilla · 1 di 5",
+    "colore": "#e3b23c",
+    "guida": "Alessia",
+    "tecnici": [
+     "E",
+     "↑ 198 m",
+     "17 km",
+     "5 h"
+    ],
+    "cover": "media/2026-03-16_08-43-01_UTC_7.jpg",
+    "fuoco": 67,
+    "pos": [
+     988.4,
+     -4145.0
+    ]
+   },
+   {
+    "mese": 2,
+    "data": "14 febbraio",
+    "nota": "domenica",
+    "giorni": 1,
+    "titolo": "Prossedi tra i castagneti",
+    "luogo": "Tappa 4 · anello",
+    "serie": "regina-camilla",
+    "etichetta": "Cammino della Regina Camilla · 2 di 5",
+    "colore": "#e3b23c",
+    "guida": "Alessia",
+    "tecnici": [
+     "E",
+     "↑ 590 m",
+     "12 km",
+     "6 h"
+    ],
+    "cover": "media/2026-04-08_13-13-47_UTC_5.jpg",
+    "fuoco": 63,
+    "pos": [
+     985.4,
+     -4152.0
+    ]
+   },
+   {
+    "mese": 2,
+    "data": "28 febbraio",
+    "nota": "domenica",
+    "giorni": 1,
+    "titolo": "Cori e Sermoneta",
+    "luogo": "1ª tappa · Wine Road pontina",
+    "serie": "vie-del-vino",
+    "etichetta": "Le Vie del Vino · 1 di 3",
+    "colore": "#b8435f",
+    "guida": "Jania",
+    "tecnici": [
+     "T/E"
+    ],
+    "cover": "media/2026-02-22_18-47-23_UTC_12.jpg",
+    "fuoco": 70,
+    "pos": [
+     962.4,
+     -4160.0
+    ]
+   },
+   {
+    "mese": 3,
+    "data": "7 marzo",
+    "nota": "domenica",
+    "giorni": 1,
+    "titolo": "Prossedi · Giuliano di Roma · Villa Santo Stefano",
+    "luogo": "Tappe 5+6 · anello in e-bike",
+    "serie": "regina-camilla",
+    "etichetta": "Cammino della Regina Camilla · 3 di 5",
+    "colore": "#e3b23c",
+    "guida": "Alessia",
+    "tecnici": [
+     "medio",
+     "↑ 500 m",
+     "18 km",
+     "4+ h"
+    ],
+    "cover": "media/2026-05-25_15-28-23_UTC_19.jpg",
+    "fuoco": 56,
+    "pos": [
+     987.6,
+     -4153.0
+    ]
+   },
+   {
+    "mese": 3,
+    "data": "14 marzo",
+    "nota": "domenica",
+    "giorni": 1,
+    "titolo": "I laghetti di Percile",
+    "luogo": "Monti Lucretili",
+    "serie": "holistic",
+    "etichetta": "Holistic Walking · 1 di 3",
+    "colore": "#4cc2a0",
+    "guida": "Isabella",
+    "tecnici": [
+     "E",
+     "↑ 350 m",
+     "12 km",
+     "7 h"
+    ],
+    "cover": "media/fb_2026-08-09_villalago_10.jpg",
+    "fuoco": 59,
+    "pos": [
+     959.4,
+     -4210.0
+    ]
+   },
+   {
+    "mese": 3,
+    "data": "21 marzo",
+    "nota": "domenica",
+    "giorni": 1,
+    "titolo": "Festa di Primavera con danze popolari",
+    "luogo": "Trekking urbano e trek dance · Villa Pamphili, Roma",
+    "serie": "festa",
+    "etichetta": "Festa di Primavera",
+    "colore": "#9ccc4a",
+    "guida": "Jania",
+    "tecnici": [
+     "T"
+    ],
+    "cover": "media/2026-04-20_19-32-50_UTC_4.jpg",
+    "fuoco": 65,
+    "pos": [
+     925.2,
+     -4189.0
+    ]
+   },
+   {
+    "mese": 3,
+    "data": "26–29 marzo",
+    "nota": "4 giorni",
+    "giorni": 4,
+    "titolo": "Pasqua in cammino",
+    "luogo": "Tappe 7+10+9+8 · Castro dei Volsci · Villa Santo Stefano · Amaseno · Vallecorsa",
+    "serie": "regina-camilla",
+    "etichetta": "Cammino della Regina Camilla · 4 di 5",
+    "colore": "#e3b23c",
+    "guida": "Alessia",
+    "tecnici": [
+     "E",
+     "↑ 2200 m",
+     "58 km",
+     "4 giorni"
+    ],
+    "cover": "media/2026-03-16_12-57-48_UTC_2.jpg",
+    "fuoco": 61,
+    "pos": [
+     993.6,
+     -4149.0
+    ]
+   },
+   {
+    "mese": 4,
+    "data": "10 aprile",
+    "nota": "sabato",
+    "giorni": 1,
+    "titolo": "L’anello di Maenza",
+    "luogo": "Tappa 4 · anello",
+    "serie": "regina-camilla",
+    "etichetta": "Cammino della Regina Camilla · 5 di 5",
+    "colore": "#e3b23c",
+    "guida": "Alessia",
+    "tecnici": [
+     "E",
+     "↑ 900 m",
+     "19,5 km",
+     "7 h"
+    ],
+    "cover": "media/2026-03-29_20-43-53_UTC_6.jpg",
+    "fuoco": 71,
+    "pos": [
+     979.5,
+     -4152.0
+    ]
+   },
+   {
+    "mese": 4,
+    "data": "11 aprile",
+    "nota": "domenica",
+    "giorni": 1,
+    "titolo": "Castelnuovo di Farfa",
+    "luogo": "Sabina tra arte, natura e lavoro dell’uomo · Museo dell’Olio e Gole del Farfa",
+    "serie": "borghi",
+    "etichetta": "Borghi e weekend · 1 di 5",
+    "colore": "#f08a3c",
+    "guida": "Isabella e Jania",
+    "tecnici": [
+     "E",
+     "↑ 300 m",
+     "9 km",
+     "6 h"
+    ],
+    "cover": "media/2026-10-05_17-28-50_UTC_11.jpg",
+    "fuoco": 46,
+    "pos": [
+     946.8,
+     -4223.0
+    ]
+   },
+   {
+    "mese": 4,
+    "data": "17–18 aprile",
+    "nota": "weekend",
+    "giorni": 2,
+    "titolo": "Expo del benessere in rosa",
+    "luogo": "Sabato eventi, domenica trekking sulla Via dei Lupi",
+    "serie": "luper",
+    "etichetta": "Luper in Rosa · 1 di 2",
+    "colore": "#f06aa4",
+    "guida": "Alessia-PL",
+    "tecnici": [
+     "T/E"
+    ],
+    "cover": "media/2026-10-05_17-28-50_UTC_8.jpg",
+    "fuoco": 78
+   },
+   {
+    "mese": 5,
+    "data": "9 maggio",
+    "nota": "domenica",
+    "giorni": 1,
+    "titolo": "Orvieto",
+    "luogo": "2ª tappa · Wine Road etrusco-romana",
+    "serie": "vie-del-vino",
+    "etichetta": "Le Vie del Vino · 2 di 3",
+    "colore": "#b8435f",
+    "guida": "Isabella e Jania",
+    "tecnici": [
+     "E",
+     "6 h"
+    ],
+    "cover": "media/2026-04-13_14-17-58_UTC_6.jpg",
+    "fuoco": 47,
+    "pos": [
+     899.9,
+     -4272.0
+    ]
+   },
+   {
+    "mese": 5,
+    "data": "22 maggio",
+    "nota": "sabato",
+    "giorni": 1,
+    "titolo": "Monte la Serra",
+    "luogo": "Cicolano",
+    "serie": "vette",
+    "etichetta": "Vette d’Appennino · 1 di 4",
+    "colore": "#6aa6ea",
+    "guida": "Luigi",
+    "tecnici": [
+     "E",
+     "↑ 600 m",
+     "9 km",
+     "6 h"
+    ],
+    "cover": "media/2026-06-15_20-12-05_UTC_16.jpg",
+    "fuoco": 52,
+    "pos": [
+     975.7,
+     -4222.0
+    ]
+   },
+   {
+    "mese": 5,
+    "data": "23 maggio",
+    "nota": "domenica",
+    "giorni": 1,
+    "titolo": "Anello nel faggeto di Allumiere",
+    "luogo": "Monti della Tolfa",
+    "serie": "holistic",
+    "etichetta": "Holistic Walking · 2 di 3",
+    "colore": "#4cc2a0",
+    "guida": "Isabella",
+    "tecnici": [
+     "E",
+     "↑ 175 m",
+     "5,5 km"
+    ],
+    "cover": "media/2026-03-16_06-19-50_UTC_9.jpg",
+    "fuoco": 63,
+    "pos": [
+     885.1,
+     -4216.0
+    ]
+   },
+   {
+    "mese": 6,
+    "data": "5–6 giugno",
+    "nota": "weekend",
+    "giorni": 2,
+    "titolo": "Gagliano Aterno e la Restanza",
+    "luogo": "Parco naturale regionale Sirente-Velino",
+    "serie": "borghi",
+    "etichetta": "Borghi e weekend · 2 di 5",
+    "colore": "#f08a3c",
+    "guida": "Isabella e Jania",
+    "tecnici": [
+     "E"
+    ],
+    "cover": "media/2026-09-20_08-56-37_UTC_8.jpg",
+    "fuoco": 55,
+    "pos": [
+     1018.1,
+     -4213.0
+    ]
+   },
+   {
+    "mese": 6,
+    "data": "19 giugno",
+    "nota": "sabato",
+    "giorni": 1,
+    "titolo": "Torricella e Cima del Morretano",
+    "luogo": "Velino-Sirente",
+    "serie": "vette",
+    "etichetta": "Vette d’Appennino · 2 di 4",
+    "colore": "#6aa6ea",
+    "guida": "Luigi",
+    "tecnici": [
+     "E",
+     "↑ 650 m",
+     "13 km",
+     "7 h"
+    ],
+    "cover": "media/2026-02-01_21-59-24_UTC_10.jpg",
+    "fuoco": 55,
+    "pos": [
+     998.0,
+     -4218.0
+    ]
+   },
+   {
+    "mese": 7,
+    "data": "4 luglio",
+    "nota": "domenica",
+    "giorni": 1,
+    "titolo": "Collepardo, Valle dei Santi e Certosa di Trisulti",
+    "luogo": "Monti Ernici",
+    "serie": "holistic",
+    "etichetta": "Holistic Walking · 3 di 3",
+    "colore": "#4cc2a0",
+    "guida": "Isabella",
+    "tecnici": [
+     "E"
+    ],
+    "cover": "media/2026-03-29_20-56-34_UTC_7.jpg",
+    "fuoco": 64,
+    "pos": [
+     995.8,
+     -4177.0
+    ]
+   },
+   {
+    "mese": 7,
+    "data": "10 luglio",
+    "nota": "sabato",
+    "giorni": 1,
+    "titolo": "Cima di Campo Secco",
+    "luogo": "Monti Simbruini",
+    "serie": "vette",
+    "etichetta": "Vette d’Appennino · 3 di 4",
+    "colore": "#6aa6ea",
+    "guida": "Luigi",
+    "tecnici": [
+     "E",
+     "↑ 700 m",
+     "14 km",
+     "7 h"
+    ],
+    "cover": "media/2026-07-12_15-40-29_UTC_6.jpg",
+    "fuoco": 58,
+    "pos": [
+     975.0,
+     -4202.0
+    ]
+   },
+   {
+    "mese": 9,
+    "data": "25–26 settembre",
+    "nota": "weekend",
+    "giorni": 2,
+    "titolo": "Expo del benessere in rosa",
+    "luogo": "Sabato eventi, domenica trekking sulla Via dei Lupi",
+    "serie": "luper",
+    "etichetta": "Luper in Rosa · 2 di 2",
+    "colore": "#f06aa4",
+    "guida": "Alessia-PL",
+    "tecnici": [
+     "T/E"
+    ],
+    "cover": "media/2026-10-05_17-28-50_UTC_13.jpg",
+    "fuoco": 76
+   },
+   {
+    "mese": 9,
+    "data": "Settembre",
+    "nota": "data da definire",
+    "giorni": 1,
+    "titolo": "Wine Road lepina",
+    "luogo": "3ª tappa · Monti Lepini",
+    "serie": "vie-del-vino",
+    "etichetta": "Le Vie del Vino · 3 di 3",
+    "colore": "#b8435f",
+    "guida": "Isabella e Jania",
+    "tecnici": [
+     "E"
+    ],
+    "cover": "media/2026-05-26_20-50-20_UTC_7.webp",
+    "fuoco": 63,
+    "pos": [
+     969.8,
+     -4162.0
+    ]
+   },
+   {
+    "mese": 9,
+    "data": "Settembre",
+    "nota": "data da definire",
+    "giorni": 1,
+    "titolo": "Il Giardino dei Tarocchi",
+    "luogo": "Capalbio",
+    "serie": "borghi",
+    "etichetta": "Borghi e weekend · 3 di 5",
+    "colore": "#f08a3c",
+    "guida": "Isabella",
+    "tecnici": [
+     "T"
+    ],
+    "cover": "media/2026-02-17_08-22-08_UTC_10.jpg",
+    "fuoco": 64,
+    "pos": [
+     847.2,
+     -4242.0
+    ]
+   },
+   {
+    "mese": 10,
+    "data": "Ottobre",
+    "nota": "data da definire",
+    "giorni": 2,
+    "titolo": "Weekend d’autunno sul Monte Amiata",
+    "luogo": "Monte Amiata e Monte Labro",
+    "serie": "borghi",
+    "etichetta": "Borghi e weekend · 4 di 5",
+    "colore": "#f08a3c",
+    "guida": "Isabella",
+    "tecnici": [
+     "E"
+    ],
+    "cover": "media/fb_2026-07-18_tagliacozzo_19.jpg",
+    "fuoco": 81,
+    "pos": [
+     863.5,
+     -4288.0
+    ]
+   },
+   {
+    "mese": 10,
+    "data": "Ottobre",
+    "nota": "data da definire",
+    "giorni": 1,
+    "titolo": "Narni e dintorni",
+    "luogo": "Itieli e Sacro Speco di San Francesco",
+    "serie": "borghi",
+    "etichetta": "Borghi e weekend · 5 di 5",
+    "colore": "#f08a3c",
+    "guida": "Isabella e Jania",
+    "tecnici": [
+     "E"
+    ],
+    "cover": "media/2026-05-26_20-50-20_UTC_6.webp",
+    "fuoco": 67,
+    "pos": [
+     931.9,
+     -4250.0
+    ]
+   },
+   {
+    "mese": 10,
+    "data": "28 ott – 1 nov",
+    "nota": "5 giorni",
+    "giorni": 5,
+    "titolo": "Pollino e Orsomarso",
+    "luogo": "Varie cime",
+    "serie": "vette",
+    "etichetta": "Vette d’Appennino · 4 di 4",
+    "colore": "#6aa6ea",
+    "guida": "Luigi",
+    "tecnici": [
+     "E",
+     "↑ 600–900 m",
+     "5–12 km",
+     "5–8 h"
+    ],
+    "cover": "media/2026-06-15_20-12-05_UTC_2.jpg",
+    "fuoco": 60,
+    "pos": [
+     1185.3,
+     -3985.0
+    ]
+   }
+  ],
+  "statistiche": [
+   {
+    "numero": 23,
+    "testo": "appuntamenti"
+   },
+   {
+    "numero": 34,
+    "testo": "giorni in cammino"
+   },
+   {
+    "numero": 5,
+    "testo": "regioni"
+   },
+   {
+    "numero": 4,
+    "testo": "accompagnatori"
+   }
+  ]
+ }
 };
