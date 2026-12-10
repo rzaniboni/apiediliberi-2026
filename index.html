@@ -228,6 +228,8 @@ body.leggero .rivela { animation-name: dissolvi-css; }
 .mappa .mg-etichetta { fill: #fff; font-family: var(--sans); font-weight: 800; paint-order: stroke; stroke: rgba(6,14,10,.9); stroke-linejoin: round; opacity: 0; transition: opacity .6s, fill .3s; }
 .mappa .mg-etichetta.on { opacity: 1; }
 .mappa .mg-etichetta.ora { fill: var(--sole); }
+.mappa .mg-pin { transition: fill .3s; }
+.mappa .mg-zona.ora .mg-pin { fill: #fff; }
 .mappa .sotto { margin-top: .35em; font-size: 1em; font-weight: 800; color: var(--azzurro); text-shadow: var(--ombra-testo); }
 
 /* ---------- linea del tempo ---------- */
@@ -735,10 +737,10 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
       // titolo accanto al logo, sotto l'elenco di tutti i cammini in ordine di data
       const tit = el("div", "titolo-mappa");
       tit.innerHTML = `<h2>${lettere("Dove ci hanno portato i nostri piedi", .6, .03)}</h2>
-        <div class="sotto compare" style="--rit:2s">${elenco.length} cammini · sulla cartina, quanti per zona</div>`;
+        <div class="sotto compare" style="--rit:2s">${elenco.length} cammini · sulla cartina, ognuno con il suo numero</div>`;
       d.appendChild(tit);
       const lista = el("ol", "cammini");
-      // elenco numerato da 1 a 17 in ordine di data (i numeri sui segnaposto contano i cammini della zona)
+      // elenco numerato in ordine di data; sulla cartina un pallino per cammino con lo stesso numero
       lista.innerHTML = elenco.map((u, i) =>
         `<li><span class="n">${i + 1}</span><span class="c-data">${esc(dataBreve(u.data))}</span><span class="c-titolo">${esc(u.titolo)}</span></li>`).join("");
       d.appendChild(lista);
@@ -774,26 +776,53 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
       const pad = 40;
       const v1 = inquadra(Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) - Math.min(...xs) + 2 * pad, Math.max(...ys) - Math.min(...ys) + 2 * pad, AREA.zone);
       g.setAttribute("viewBox", v0.join(" "));
-      const raggio = n => 12 + 1.5 * (n - 1);
+      // un pallino per cammino, con il suo numero dell'elenco. Il raggio R è in unità della
+      // cartina e si calcola a slide montata, perché dipende dallo schermo
+      let R = 6;
+      // posizioni dei pallini: chi ha lo stesso luogo (o quasi) si affianca invece di coprirsi
+      function disponiPallini() {
+        const p = elenco.map((u, i) => {
+          const a = i * 2.39996;                   // angolo aureo: dallo stesso punto si sparpagliano
+          return [u.pos[0] + Math.cos(a) * .01, u.pos[1] + Math.sin(a) * .01];
+        });
+        const min = 2.2 * R;
+        for (let it = 0; it < 240; it++) {
+          let mosso = false;
+          for (let a = 0; a < p.length; a++) for (let b = a + 1; b < p.length; b++) {
+            const dx = p[b][0] - p[a][0], dy = p[b][1] - p[a][1], dd = Math.hypot(dx, dy) || 1e-6;
+            if (dd < min) {
+              const k = (min - dd) / 2 / dd;
+              p[a][0] -= dx * k; p[a][1] -= dy * k; p[b][0] += dx * k; p[b][1] += dy * k;
+              mosso = true;
+            }
+          }
+          // una molla leggera riporta ogni pallino verso il suo luogo (solo all'inizio)
+          if (it < 160) p.forEach((q, i) => { q[0] += (elenco[i].pos[0] - q[0]) * .03; q[1] += (elenco[i].pos[1] - q[1]) * .03; });
+          else if (!mosso) break;
+        }
+        return p;
+      }
 
-      // etichette con il nome delle zone, messe dove non si sovrappongono a niente
-      function posizionaEtichette() {
+      // etichette con il nome delle zone, messe dove non si sovrappongono ai pallini né fra loro
+      function posizionaEtichette(pall) {
         const uPx = pxDi("var(--t)");
         const pxU = innerHeight / v1[3];
         const fs = 2.5 * uPx / pxU;
         const [ex0, ex1, ey0, ey1] = AREA.etichette;
         const lim = [v1[0] + v1[2] * ex0, v1[1] + v1[3] * ey0, v1[0] + v1[2] * ex1, v1[1] + v1[3] * ey1];
-        const ostacoli = Z.map(z => { const r = raggio(z.uscite) + 3; return [z.pos[0] - r, z.pos[1] - r, z.pos[0] + r, z.pos[1] + r]; });
+        const ostacoli = pall.map(([x, y]) => [x - R - 2, y - R - 2, x + R + 2, y + R + 2]);
         const fatte = [];
         const inters = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
-        return Z.map((z, i) => {
+        return Z.map((z, zi) => {
           const t = sv("text", { class: "mg-etichetta", "font-size": fs.toFixed(2), "stroke-width": (fs * .26).toFixed(2) });
           t.textContent = z.breve || z.nome;
           etichette.appendChild(t);
-          const [x, y] = z.pos, q = raggio(z.uscite) + fs * .35, q2 = q * .78;
+          // centro e ingombro dei pallini della zona
+          const miei = pall.filter((q, i) => zonaDi(elenco[i]) === zi);
+          const x = miei.reduce((a, q) => a + q[0], 0) / miei.length, y = miei.reduce((a, q) => a + q[1], 0) / miei.length;
+          const q = Math.max(...miei.map(m => Math.hypot(m[0] - x, m[1] - y))) + R + fs * .3, q2 = q * .78, q3 = q * .45;
           // posizioni da provare: [x, y, ancoraggio, spostamento, costo base]. Prima quelle dritte,
-          // poi sotto/sopra partendo dal bordo del segnaposto, per ultime le diagonali (meno chiare)
-          const q3 = q * .45;
+          // poi sotto/sopra partendo dal bordo dei pallini, per ultime le diagonali (meno chiare)
           const prove = [[x + q, y, "start", ".35em", 0], [x - q, y, "end", ".35em", 0], [x, y - q, "middle", "0", 0], [x, y + q, "middle", ".8em", 0],
             [x - q3, y + q, "start", ".8em", 150], [x + q3, y + q, "end", ".8em", 150], [x - q3, y - q, "start", "0", 150], [x + q3, y - q, "end", "0", 150],
             [x + q2, y - q2, "start", "0", 700], [x - q2, y - q2, "end", "0", 700], [x + q2, y + q2, "start", ".75em", 700], [x - q2, y + q2, "end", ".75em", 700]];
@@ -804,7 +833,7 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
             const box = [b.x - 3, b.y - 2, b.x + b.width + 3, b.y + b.height + 2];
             let costo = base;
             costo += Math.max(0, lim[0] - box[0]) * 400 + Math.max(0, box[2] - lim[2]) * 400 + Math.max(0, lim[1] - box[1]) * 400 + Math.max(0, box[3] - lim[3]) * 400;
-            ostacoli.forEach((o, j) => { if (j !== i) costo += inters(box, o) * 3; });
+            ostacoli.forEach(o => { costo += inters(box, o) * 3; });
             fatte.forEach(o => { costo += inters(box, o) * 3; });
             if (costo < costoMin) { costoMin = costo; meglio = [px, py, anc, dy, box]; }
             if (costo === 0) break;
@@ -817,7 +846,9 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
       }
 
       ctx.avvia = () => {
-        const etich = posizionaEtichette();
+        R = 1.45 * pxDi("var(--t)") / (innerHeight / v1[3]);
+        const pall = disponiPallini();
+        const etich = posizionaEtichette(pall);
         // l'Italia si disegna da sola
         const len = bordo.getTotalLength();
         bordo.style.strokeDasharray = len;
@@ -834,31 +865,22 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
           };
           requestAnimationFrame(step);
         }, 2800 * K);
-        // un cammino alla volta, in ordine di data: compare la riga, il segnaposto della sua
-        // zona cade (la prima volta) o pulsa e cresce (se ci si torna)
-        const fatti = new Map();
+        // un cammino alla volta, in ordine di data: compare la riga e cade il suo pallino numerato
+        const pallini = [];
         const passo = 560 * K, inizio = 5200 * K;
         elenco.forEach((u, i) => {
           ctx.timer(() => {
             const zi = zonaDi(u);
-            const [x, y] = zi >= 0 ? Z[zi].pos : u.pos;
-            let p = fatti.get(zi);
-            if (!p) {
-              const gz = sv("g", { class: "mg-zona" });
-              const c = sv("circle", { cx: x, cy: y, r: raggio(1), class: "mg-pin" });
-              const num = sv("text", { x, y, dy: ".36em", class: "mg-num" });
-              gz.append(c, num);
-              pins.appendChild(gz);
-              p = { c, num, visite: 0 };
-              fatti.set(zi, p);
-              if (etich[zi]) etich[zi].classList.add("on");
-            }
-            p.visite++;
-            p.num.textContent = p.visite;   // quanti cammini in questa zona
-            const r = raggio(p.visite);
-            p.c.setAttribute("r", r);
-            p.num.setAttribute("font-size", (r * 1.2).toFixed(1));
-            pins.insertBefore(sv("circle", { cx: x, cy: y, r: r + 3, class: "mg-onda" }), pins.firstChild);
+            const [x, y] = pall[i];
+            const gz = sv("g", { class: "mg-zona ora" });
+            const num = sv("text", { x, y, dy: ".36em", class: "mg-num", "font-size": (R * 1.1).toFixed(2) });
+            num.textContent = i + 1;
+            gz.append(sv("circle", { cx: x, cy: y, r: R, class: "mg-pin" }), num);
+            pins.appendChild(gz);
+            pallini.forEach(pz => pz.classList.remove("ora"));
+            pallini.push(gz);
+            pins.insertBefore(sv("circle", { cx: x, cy: y, r: R + 2, class: "mg-onda" }), pins.firstChild);
+            if (etich[zi]) etich[zi].classList.add("on");
             righe[i].classList.add("on");
             righe.forEach((rr, j) => rr.classList.toggle("ora", j === i));
             etich.forEach((e, j) => e.classList.toggle("ora", j === zi));
@@ -867,6 +889,7 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
         ctx.timer(() => {
           righe.forEach(rr => rr.classList.remove("ora"));
           etich.forEach(e => e.classList.remove("ora"));
+          pallini.forEach(pz => pz.classList.remove("ora"));
         }, inizio + elenco.length * passo + 900 * K);
       };
       return d;

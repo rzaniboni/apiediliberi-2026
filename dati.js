@@ -1097,7 +1097,7 @@ const DATI = {
    "mesi": [
     4
    ],
-   "breve": "Trabocchi e Majella",
+   "breve": "Trabocchi",
    "uscite": 1,
    "pos": [
     1059.0,
