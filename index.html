@@ -32,7 +32,9 @@
   --ombra-testo: 0 .25vh 1.2vh rgba(0,0,0,.95), 0 0 .4vh rgba(0,0,0,.8);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--crema); font-family: var(--sans); }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--crema); font-family: var(--sans); touch-action: manipulation; }
+/* col dito: niente zoom col doppio tocco, niente menu "salva immagine" né selezione del testo */
+body.tocco, body.telefono { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 body.nascondi-cursore, body.nascondi-cursore * { cursor: none !important; }
 
 #palco { position: fixed; inset: 0; overflow: hidden; }
@@ -437,6 +439,7 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
   const TOCCO = matchMedia("(pointer: coarse)").matches;
   const TELEFONO = params.has("telefono") || (TOCCO && Math.min(screen.width, screen.height) < 600);
   if (TELEFONO) document.body.classList.add("telefono");
+  if (TOCCO) document.body.classList.add("tocco");
   if (TOCCO || TELEFONO) document.querySelector("#avvio .invito").textContent = "Tocca per iniziare (con musica)";
 
   // schermo verticale (telefono in mano, tablet): impaginazione in colonna, foto sopra e testi
@@ -1184,7 +1187,7 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
   const Musica = (() => {
     const vuoto = { avvia() {}, finale() {}, ciclo() {}, interruttore() {}, volume() {}, abbassa() {}, riprova() {},
       stato: () => ({}), brani: [], impostazioni: null, aggiorna() {}, ripristina() {}, anteprima() {}, fermaAnteprima() {},
-      inProva: null, usati: () => [] };
+      inProva: null, usati: () => [], volumeRegolabile: true };
     if (typeof MUSICA === "undefined" || !MUSICA.ciclo?.length) return vuoto;
 
     // tutti i brani disponibili: scaletta predefinita + brano di chiusura, senza doppioni
@@ -1216,6 +1219,9 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
     const salva = () => { try { localStorage.setItem(CHIAVE, JSON.stringify(imp)); } catch (e) {} };
     const scaletta = () => imp.ordine.filter(f => imp.attivi.includes(f)).map(perFile);
 
+    // iPhone e iPad: il volume lo decidono solo i tasti del telefono (audio.volume resta 1), quindi
+    // niente dissolvenze né musica più bassa in pausa: in pausa si ferma, i brani cambiano alla fine
+    const VOLUME_OK = (() => { const t = new Audio(); t.volume = .5; return Math.abs(t.volume - .5) < .01; })();
     const a = [new Audio(), new Audio()];
     a.forEach(x => { x.preload = "auto"; });
     const traccia = [null, null], livello = [0, 0], obiettivo = [0, 0], vel = [1, 1];
@@ -1249,8 +1255,10 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
       a[n].currentTime = 0;
       livello[n] = 0; obiettivo[n] = 1; vel[n] = 1 / fade;
       obiettivo[cur] = 0; vel[cur] = 1 / fade;
+      if (!VOLUME_OK) { a[cur].pause(); livello[cur] = 0; livello[n] = 1; }   // senza dissolvenza
       cur = n;
       applica();
+      if (!VOLUME_OK && (duck < 1 || !acceso)) return;   // in pausa o spenta: parte alla ripresa
       a[n].play().then(() => { inAttesa = false; }).catch(() => { inAttesa = true; });
     }
     function silenzio(fade = 2) { obiettivo[cur] = 0; vel[cur] = 1 / fade; }
@@ -1281,11 +1289,17 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
     a.forEach((x, k) => {
       x.addEventListener("timeupdate", () => {
         if (k !== cur || !x.duration) return;
-        if (x.duration - x.currentTime < 3.2 && !x._incrocio) {
+        if (x.duration - x.currentTime < (VOLUME_OK ? 3.2 : .4) && !x._incrocio) {
           x._incrocio = true;
           modo = "ciclo";
           prossimo();
         }
+      });
+      x.addEventListener("ended", () => {   // se il controllo qui sopra non ha fatto in tempo
+        if (k !== cur || x._incrocio) return;
+        x._incrocio = true;
+        modo = "ciclo";
+        prossimo();
       });
       x.addEventListener("loadedmetadata", () => { x._incrocio = false; });
     });
@@ -1335,7 +1349,20 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
       aggiorna,
       ripristina() { imp = predefinite(); aggiorna(); },
       anteprima, fermaAnteprima,
-      avvia() { if (partita) return; partita = true; modo = "ciclo"; prossimo(2); },
+      volumeRegolabile: VOLUME_OK,
+      avvia() {
+        if (partita) return;
+        partita = true; modo = "ciclo"; prossimo(2);
+        // iPhone: anche il secondo lettore va "sbloccato" durante il tocco iniziale, se no il
+        // brano successivo non parte da solo
+        if (!VOLUME_OK) {
+          const x = a[1 - cur];
+          if (!x.src && prossimoBrano) x.src = prossimoBrano.file;
+          x.muted = true;
+          const fatto = () => { x.muted = false; };
+          x.play().then(() => { x.pause(); fatto(); }, fatto);
+        }
+      },
       riprova() { if (inAttesa && partita) a[cur].play().then(() => { inAttesa = false; }).catch(() => {}); },
       finale() {
         const f = perFile(imp.finale);
@@ -1345,10 +1372,20 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
       // a ogni nuovo giro la scaletta prosegue (il giro dura ~12 min: ripartendo sempre da capo
       // suonerebbero solo i primi brani)
       ciclo() { if (!partita || modo === "ciclo") return; modo = "ciclo"; prossimo(); },
-      interruttore() { acceso = !acceso; applica(); if (acceso) a[cur].play().catch(() => {}); return acceso; },
+      interruttore() {
+        acceso = !acceso; applica();
+        if (acceso && (VOLUME_OK || duck === 1)) a[cur].play().catch(() => {});
+        else if (!VOLUME_OK) a[cur].pause();
+        return acceso;
+      },
       volume(d) { imp.volume = Math.max(0, Math.min(1, imp.volume + d)); acceso = true; salva(); applica(); return imp.volume; },
-      abbassa(si) { duck = si ? .25 : 1; applica(); },
-      stato: () => ({ brano: traccia[cur]?.titolo, modo, acceso, volume: imp.volume, inAttesa, tempo: a[cur].currentTime,
+      abbassa(si) {
+        duck = si ? .25 : 1; applica();
+        if (VOLUME_OK || !partita) return;
+        if (si) a[cur].pause();   // iPhone: abbassare non si può, si ferma
+        else if (acceso && obiettivo[cur] > 0) a[cur].play().then(() => { inAttesa = false; }).catch(() => { inAttesa = true; });
+      },
+      stato: () => ({ brano: traccia[cur]?.titolo, modo, acceso, volume: imp.volume, inAttesa, tempo: a[cur].currentTime, fermo: a[cur].paused, volumeRegolabile: VOLUME_OK,
         vol: a[cur].volume, scaletta: scaletta().map(b => b.titolo), casuale: imp.casuale, inProva, dopo: prossimoBrano?.titolo,
         pronti: a.map(x => (x.src.split('/').pop() || '-') + ':' + x.readyState) }),
     };
@@ -1543,7 +1580,6 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
     mostra(0);
   }
   avvio.addEventListener("click", parti);
-  document.addEventListener("click", () => Musica.riprova());
 
   // ------------------------------------------------------------ pannello impostazioni (musica)
   const pannello = document.getElementById("impostazioni");
@@ -1595,6 +1631,10 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
     const vol = pannello.querySelector("#imp-volume");
     vol.value = Math.round(imp.volume * 100);
     pannello.querySelector("#imp-vol-val").textContent = vol.value + "%";
+    if (!Musica.volumeRegolabile) {   // iPhone: il volume si regola solo con i tasti
+      vol.hidden = true;
+      pannello.querySelector("#imp-vol-val").textContent = "con i tasti del telefono";
+    }
   }
   pannello.querySelector("#imp-finale").addEventListener("change", e => { Musica.impostazioni.finale = e.target.value; Musica.aggiorna(); disegnaPannello(); });
   pannello.querySelectorAll('input[name="imp-ordine"]').forEach(x => x.addEventListener("change", () => { Musica.impostazioni.casuale = x.value === "casuale"; Musica.aggiorna(); }));
@@ -1623,12 +1663,34 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
   }
   avvio.querySelector(".apri-imp").addEventListener("click", e => { e.stopPropagation(); apriPannello(); });
 
-  // telefono e tablet: tocco a destra avanti, a sinistra indietro, al centro pausa
-  document.addEventListener("click", e => {
-    if (!(TOCCO || TELEFONO) || !avviata || pannelloAperto()) return;
-    if (e.target.closest("button, a, input, select, #impostazioni, #aiuto, #avvio")) return;
-    const x = e.clientX / innerWidth;
+  // telefono e tablet: tocco a destra avanti, a sinistra indietro, al centro pausa.
+  // Si ascoltano i pointer events: su iPhone i "click" sulle slide non arrivano al documento
+  function comandoTocco(x, bersaglio) {
+    if (!avviata || pannelloAperto()) return;
+    if (bersaglio.closest?.("button, a, input, select, label, #impostazioni, #aiuto, #avvio")) return;
+    x /= innerWidth;
     if (x < .3) precedente(); else if (x > .7) prossima(); else pausa();
+  }
+  let tocco = null, ultimoTocco = -1e9;
+  document.addEventListener("pointerdown", e => {
+    tocco = e.pointerType === "mouse" ? null : { x: e.clientX, y: e.clientY, t: performance.now() };
+  });
+  document.addEventListener("pointercancel", () => { tocco = null; });
+  document.addEventListener("pointerup", e => {
+    if (!tocco || e.pointerType === "mouse") return;
+    const breve = performance.now() - tocco.t < 700 && Math.hypot(e.clientX - tocco.x, e.clientY - tocco.y) < 15;
+    tocco = null;
+    if (!breve) return;   // dito trascinato o tenuto premuto
+    ultimoTocco = performance.now();
+    Musica.riprova();
+    comandoTocco(e.clientX, e.target);
+  });
+  // col mouse (prove con ?telefono) vale il clic. Dopo un tocco alcuni browser mandano anche
+  // un clic: va ignorato, se no si salterebbero due slide
+  document.addEventListener("click", e => {
+    if (performance.now() - ultimoTocco < 800) return;
+    Musica.riprova();
+    if (TOCCO || TELEFONO) comandoTocco(e.clientX, e.target);
   });
 
   document.addEventListener("keydown", e => {
