@@ -24,6 +24,8 @@
   --sans: "Nunito", "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
   /* unità: 1vh, ma su schermi più stretti di 4:3 si adatta alla larghezza */
   --u: min(1vh, 0.75vw);
+  /* unità per le scritte piccole e medie: sui telefoni è più grande (classe body.telefono) */
+  --t: var(--u);
   /* margine di sicurezza: le TV tagliano i bordi */
   --mx: 5vw;
   --my: 5vh;
@@ -48,9 +50,9 @@ body.leggero .sfondo-sfocato { filter: brightness(.3); }
 /* didascalia sulle foto: pillola scura, ben leggibile */
 .didascalia { position: absolute; left: var(--mx); bottom: calc(var(--my) + var(--u) * 7.5); display: flex; align-items: baseline; gap: calc(var(--u) * 1.6);
   background: rgba(6,10,8,.8); padding: calc(var(--u) * 1.1) calc(var(--u) * 2.6); border-radius: 99px; max-width: 62vw;
-  font-size: calc(var(--u) * 3.2); font-weight: 800; box-shadow: 0 1vh 3vh rgba(0,0,0,.4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: calc(var(--t) * 3.2); font-weight: 800; box-shadow: 0 1vh 3vh rgba(0,0,0,.4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   animation: sale .9s cubic-bezier(.2,.8,.2,1) .4s both; }
-.didascalia .d-data { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--sole); font-size: calc(var(--u) * 3.5); flex: none; }
+.didascalia .d-data { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--sole); font-size: calc(var(--t) * 3.5); flex: none; }
 .didascalia .d-titolo { overflow: hidden; text-overflow: ellipsis; }
 @keyframes sale { from { opacity: 0; transform: translateY(2vh); } to { opacity: 1; transform: none; } }
 
@@ -114,25 +116,25 @@ body.leggero .rivela { animation-name: dissolvi-css; }
 .centro { position: absolute; inset: var(--my) var(--mx); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .titolone { max-width: 100%; font-family: var(--serif); font-weight: 800; font-size: calc(var(--u) * 13); line-height: 1.02; letter-spacing: -.01em; text-shadow: var(--ombra-testo); }
 .titolone .evid, .titolone .evid .lettera { color: var(--sole); font-style: italic; font-weight: 700; }
-.sottotitolo { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: calc(var(--u) * 4.2); text-shadow: var(--ombra-testo); }
+.sottotitolo { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: calc(var(--t) * 4.2); text-shadow: var(--ombra-testo); }
 .compare { opacity: 0; animation: sale 1s cubic-bezier(.2,.8,.2,1) var(--rit, 0s) forwards; }
 .statistiche { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) * 3) calc(var(--u) * 6); margin-top: calc(var(--u) * 4); }
 .stat .num { font-family: var(--serif); font-size: calc(var(--u) * 9.5); font-weight: 800; color: var(--crema); line-height: 1; text-shadow: var(--ombra-testo); }
-.stat .lbl { font-size: calc(var(--u) * 2.8); font-weight: 800; text-transform: uppercase; letter-spacing: .18em; color: var(--azzurro); margin-top: 1vh; text-shadow: var(--ombra-testo); }
+.stat .lbl { font-size: calc(var(--t) * 2.8); font-weight: 800; text-transform: uppercase; letter-spacing: .18em; color: var(--azzurro); margin-top: 1vh; text-shadow: var(--ombra-testo); }
 .intro .disco, .outro .disco { margin-bottom: calc(var(--u) * 5); }
 .intro .disco { --d: calc(var(--u) * 30); }
 .outro .disco { --d: calc(var(--u) * 26); }
-.account { margin-top: calc(var(--u) * 3); font-size: calc(var(--u) * 3.4); font-weight: 800; color: var(--azzurro); letter-spacing: .04em; text-shadow: var(--ombra-testo); }
-.crediti { position: absolute; left: var(--mx); right: var(--mx); bottom: var(--my); text-align: center; font-size: calc(var(--u) * 2.4); font-weight: 700; opacity: .85; text-shadow: var(--ombra-testo); }
+.account { margin-top: calc(var(--u) * 3); font-size: calc(var(--t) * 3.4); font-weight: 800; color: var(--azzurro); letter-spacing: .04em; text-shadow: var(--ombra-testo); }
+.crediti { position: absolute; left: var(--mx); right: var(--mx); bottom: var(--my); text-align: center; font-size: calc(var(--t) * 2.4); font-weight: 700; opacity: .85; text-shadow: var(--ombra-testo); }
 .saluto { max-width: 100%; font-family: var(--serif); font-weight: 800; font-size: calc(var(--u) * 6); margin-top: calc(var(--u) * 4); text-shadow: var(--ombra-testo); }
 .saluto b { color: var(--sole); }
 
 /* ---------- scheda del mese ---------- */
 .mese-card .colore { position: absolute; inset: 0; }
 .mese-card .centro { gap: calc(var(--u) * 2); }
-.mese-card .stagione { font-size: calc(var(--u) * 3.4); font-weight: 800; letter-spacing: .4em; text-transform: uppercase; color: var(--azzurro); padding-left: .4em; text-shadow: var(--ombra-testo); }
+.mese-card .stagione { font-size: calc(var(--t) * 3.4); font-weight: 800; letter-spacing: .4em; text-transform: uppercase; color: var(--azzurro); padding-left: .4em; text-shadow: var(--ombra-testo); }
 .mese-card .nome { max-width: 100%; font-family: var(--serif); font-weight: 800; font-size: min(calc(var(--u) * 24), 15vw); line-height: .95; text-transform: uppercase; letter-spacing: .02em; text-shadow: 0 .6vh 3vh rgba(0,0,0,.7); }
-.mese-card .quante { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: calc(var(--u) * 4.6); color: var(--sole); text-shadow: var(--ombra-testo); }
+.mese-card .quante { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: calc(var(--t) * 4.6); color: var(--sole); text-shadow: var(--ombra-testo); }
 
 /* ---------- capitolo ---------- */
 .capitolo .riempi { filter: brightness(.85); object-position: center 35%; }
@@ -141,15 +143,15 @@ body.leggero .rivela { animation-name: dissolvi-css; }
 .capitolo .numerone { position: absolute; right: calc(var(--mx) + var(--u) * 2); top: calc(var(--my) - var(--u) * 4); font-family: var(--serif); font-weight: 800; font-size: calc(var(--u) * 40); line-height: 1; color: transparent; -webkit-text-stroke: calc(var(--u) * .35) rgba(255,255,255,.38); animation: numerone 1.4s cubic-bezier(.2,.8,.2,1) .2s both; }
 @keyframes numerone { from { opacity: 0; transform: translateX(10vw); } to { opacity: 1; transform: none; } }
 .capitolo .testo { position: absolute; left: calc(var(--mx) + var(--u) * 1); top: calc(var(--my) + var(--u) * 17); bottom: calc(var(--my) + var(--u) * 10); width: 60vw; display: flex; flex-direction: column; justify-content: center; }
-.pillola { align-self: flex-start; font-size: calc(var(--u) * 2.6); font-weight: 800; text-transform: uppercase; letter-spacing: .14em; color: #06100c; background: var(--azzurro); padding: calc(var(--u) * 1) calc(var(--u) * 2.2); border-radius: 99px; box-shadow: 0 .8vh 2vh rgba(0,0,0,.4); }
+.pillola { align-self: flex-start; font-size: calc(var(--t) * 2.6); font-weight: 800; text-transform: uppercase; letter-spacing: .14em; color: #06100c; background: var(--azzurro); padding: calc(var(--u) * 1) calc(var(--u) * 2.2); border-radius: 99px; box-shadow: 0 .8vh 2vh rgba(0,0,0,.4); }
 .cap-data { position: relative; align-self: flex-start; font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--sole); font-size: calc(var(--u) * 7); margin-top: calc(var(--u) * 3); text-shadow: var(--ombra-testo); }
 .cap-data svg { position: absolute; left: -2%; bottom: -.18em; width: 104%; height: .4em; overflow: visible; }
 .cap-data path { fill: none; stroke: var(--sole); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 520; stroke-dashoffset: 520; animation: traccia 1s ease-out 1.3s forwards; }
 @keyframes traccia { to { stroke-dashoffset: 0; } }
 .cap-titolo { font-family: var(--serif); font-weight: 800; font-size: calc(var(--u) * 11); line-height: 1.04; margin-top: calc(var(--u) * 2); letter-spacing: -.01em; text-shadow: var(--ombra-testo); }
-.cap-luogo { display: flex; align-items: center; gap: calc(var(--u) * 1.2); font-size: calc(var(--u) * 3.6); font-weight: 800; margin-top: calc(var(--u) * 2.6); text-shadow: var(--ombra-testo); }
+.cap-luogo { display: flex; align-items: center; gap: calc(var(--u) * 1.2); font-size: calc(var(--t) * 3.6); font-weight: 800; margin-top: calc(var(--u) * 2.6); text-shadow: var(--ombra-testo); }
 .cap-luogo svg { width: calc(var(--u) * 3.8); height: calc(var(--u) * 3.8); flex: none; color: var(--azzurro); }
-.cap-frase { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: calc(var(--u) * 4); line-height: 1.32; margin-top: calc(var(--u) * 3); max-width: 50vw; border-left: calc(var(--u) * .6) solid var(--sole); padding-left: calc(var(--u) * 2.4); text-shadow: var(--ombra-testo); }
+.cap-frase { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: calc(var(--t) * 4); line-height: 1.32; margin-top: calc(var(--u) * 3); max-width: 50vw; border-left: calc(var(--u) * .6) solid var(--sole); padding-left: calc(var(--u) * 2.4); text-shadow: var(--ombra-testo); }
 
 /* impronte che camminano */
 .impronte { position: absolute; inset: 0; pointer-events: none; }
@@ -182,7 +184,7 @@ body.leggero .rivela { animation-name: dissolvi-css; }
   box-shadow: 0 2.5vh 6vh rgba(0,0,0,.6); transform: translate(-50%, -50%) rotate(var(--r)); animation: cade 1.1s cubic-bezier(.3,1.25,.4,1) both; }
 .polaroid .foto { position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #222; }
 .polaroid .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
-.polaroid .scritta { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 1.6); text-align: center; font-family: var(--serif); font-style: italic; font-weight: 600; font-size: calc(var(--u) * 3.2); color: #23302a; }
+.polaroid .scritta { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 1.6); text-align: center; font-family: var(--serif); font-style: italic; font-weight: 600; font-size: calc(var(--t) * 3.2); color: #23302a; }
 @keyframes cade { from { opacity: 0; transform: translate(-50%, -50%) translateY(-90vh) rotate(calc(var(--r) * -4)); } 60% { opacity: 1; } to { opacity: 1; transform: translate(-50%, -50%) rotate(var(--r)); } }
 
 /* ---------- annuncio ---------- */
@@ -210,17 +212,21 @@ body.leggero .rivela { animation-name: dissolvi-css; }
 .mappa .mg-num { fill: #1b1203; font-family: var(--sans); font-weight: 900; text-anchor: middle; }
 .mappa .mg-onda { fill: none; stroke: var(--sole); stroke-width: 3px; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; animation: onda 1.4s ease-out forwards; }
 @keyframes pin { from { transform: translateY(-300%) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
-.mappa .velo-sx { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,12,10,.92) 0%, rgba(6,12,10,.75) 34%, transparent 58%); pointer-events: none; }
-.mappa .testo { position: absolute; left: calc(var(--mx) + var(--u) * 1); top: calc(var(--my) + var(--u) * 16); bottom: var(--my); width: 46vw; font-size: calc(var(--u) * 3.7); display: flex; flex-direction: column; }
-.mappa h2 { font-family: var(--serif); font-weight: 800; font-size: 2.05em; line-height: 1.05; text-shadow: var(--ombra-testo); }
-.mappa .sotto { margin-top: .45em; font-size: 1em; font-weight: 800; color: var(--azzurro); text-shadow: var(--ombra-testo); }
-.mappa .zone { list-style: none; margin: .9em 0 0; padding: 0; display: flex; flex-direction: column; gap: .4em; }
-.mappa .zone li { display: flex; align-items: center; gap: .55em; font-weight: 800; text-shadow: var(--ombra-testo); opacity: 0; translate: -1.2em 0; transition: opacity .5s, translate .6s cubic-bezier(.2,.8,.2,1), color .4s; }
-.mappa .zone li.on { opacity: 1; translate: 0 0; }
-.mappa .zone li .n { flex: 0 0 auto; width: 1.45em; height: 1.45em; border-radius: 50%; background: var(--sole); color: #1b1203; display: flex; align-items: center; justify-content: center; font-size: .8em; font-weight: 900; text-shadow: none; box-shadow: 0 0 0 .14em #fff; }
-.mappa .zone li .z-nome { white-space: nowrap; transition: color .4s; }
-.mappa .zone li.ora .z-nome { color: var(--sole); }
-.mappa .zone li .z-quante { font-size: .72em; color: var(--azzurro); white-space: nowrap; }
+.mappa .velo-sx { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,12,10,.94) 0%, rgba(6,12,10,.86) 44%, rgba(6,12,10,.45) 57%, transparent 66%); pointer-events: none; }
+.mappa .titolo-mappa { position: absolute; left: calc(var(--mx) + var(--u) * 17); top: var(--my); width: calc(53vw - var(--u) * 16); height: calc(var(--u) * 15); font-size: calc(var(--t) * 2.9); display: flex; flex-direction: column; justify-content: center; }
+.mappa h2 { font-family: var(--serif); font-weight: 800; font-size: 1.75em; line-height: 1.05; text-shadow: var(--ombra-testo); }
+.mappa .cammini { position: absolute; left: calc(var(--mx) + var(--u) * 1); top: calc(var(--my) + var(--u) * 16.5); bottom: var(--my); width: 52vw; margin: 0; padding: 0; list-style: none; font-size: calc(var(--t) * 3.1); display: flex; flex-direction: column; gap: .3em; }
+.mappa .cammini li { display: flex; align-items: center; gap: .5em; white-space: nowrap; font-weight: 800; line-height: 1.2; text-shadow: var(--ombra-testo); opacity: 0; translate: -1em 0; transition: opacity .45s, translate .55s cubic-bezier(.2,.8,.2,1); }
+.mappa .cammini li.on { opacity: 1; translate: 0 0; }
+.mappa .cammini .n { flex: 0 0 1.7em; text-align: right; font-size: .78em; font-weight: 800; color: rgba(255,250,240,.55); }
+.mappa .cammini li.ora .n { color: var(--sole); }
+.mappa .cammini .c-data { flex: 0 0 5.6em; font-size: .78em; color: var(--azzurro); }
+.mappa .cammini .c-titolo { flex: 0 0 auto; transition: color .3s; }
+.mappa .cammini li.ora .c-titolo { color: var(--sole); }
+.mappa .mg-etichetta { fill: #fff; font-family: var(--sans); font-weight: 800; paint-order: stroke; stroke: rgba(6,14,10,.9); stroke-linejoin: round; opacity: 0; transition: opacity .6s, fill .3s; }
+.mappa .mg-etichetta.on { opacity: 1; }
+.mappa .mg-etichetta.ora { fill: var(--sole); }
+.mappa .sotto { margin-top: .35em; font-size: 1em; font-weight: 800; color: var(--azzurro); text-shadow: var(--ombra-testo); }
 
 /* ---------- linea del tempo ---------- */
 #tempo { position: fixed; left: 50%; bottom: var(--my); transform: translateX(-50%); display: flex; align-items: flex-end; padding: calc(var(--u) * 1.2) calc(var(--u) * 2.4) calc(var(--u) * .9);
@@ -230,7 +236,7 @@ body.con-tempo #tempo { opacity: 1; }
 .mese::before { content: ""; position: absolute; top: calc(var(--u) * .75); left: -50%; width: 100%; height: calc(var(--u) * .35); background: rgba(255,255,255,.25); z-index: -1; }
 .mese:first-child::before { display: none; }
 .mese .punto { width: calc(var(--u) * 1.8); height: calc(var(--u) * 1.8); border-radius: 50%; background: rgba(255,255,255,.35); transition: all .8s; }
-.mese .sigla { font-size: calc(var(--u) * 2.2); font-weight: 800; letter-spacing: .06em; opacity: .6; transition: all .8s; }
+.mese .sigla { font-size: calc(var(--t) * 2.2); font-weight: 800; letter-spacing: .06em; opacity: .6; transition: all .8s; }
 .mese.passato .punto, .mese.passato::before, .mese.attuale::before { background: var(--azzurro); }
 .mese.attuale .punto { background: var(--sole); transform: scale(1.55); box-shadow: 0 0 1.6vh var(--sole); }
 .mese.attuale .sigla { opacity: 1; color: var(--sole); }
@@ -246,15 +252,15 @@ body.con-tempo #tempo { opacity: 1; }
 #avvio .play { width: calc(var(--u) * 12); height: calc(var(--u) * 12); border-radius: 50%; border: .5vh solid var(--crema); display: flex; align-items: center; justify-content: center; animation: pulsa 2s ease-in-out infinite; }
 #avvio .play::after { content: ""; border-left: calc(var(--u) * 4.2) solid var(--crema); border-top: calc(var(--u) * 2.6) solid transparent; border-bottom: calc(var(--u) * 2.6) solid transparent; margin-left: 1vh; }
 @keyframes pulsa { 50% { transform: scale(1.08); border-color: var(--sole); } }
-#avvio .invito { font-size: calc(var(--u) * 3.2); font-weight: 800; }
-#avvio .nota { font-size: calc(var(--u) * 2.2); opacity: .75; line-height: 1.7; }
+#avvio .invito { font-size: calc(var(--t) * 3.2); font-weight: 800; }
+#avvio .nota { font-size: calc(var(--t) * 2.2); opacity: .75; line-height: 1.7; }
 kbd { font-family: var(--sans); font-weight: 800; background: rgba(255,255,255,.14); border-radius: .5vh; padding: .1vh .8vh; }
 
-#stato { position: fixed; top: var(--my); right: var(--mx); z-index: 10; font-size: calc(var(--u) * 3); font-weight: 800; background: rgba(0,0,0,.72); padding: 1.2vh 2.4vh; border-radius: 99px; opacity: 0; transition: opacity .4s; }
+#stato { position: fixed; top: var(--my); right: var(--mx); z-index: 10; font-size: calc(var(--t) * 3); font-weight: 800; background: rgba(0,0,0,.72); padding: 1.2vh 2.4vh; border-radius: 99px; opacity: 0; transition: opacity .4s; }
 #stato.mostra { opacity: 1; }
-#aiuto { position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 15; background: rgba(8,12,10,.96); padding: 4vh 5vh; border-radius: 2vh; font-size: calc(var(--u) * 2.8); line-height: 1.9; display: none; }
+#aiuto { position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 15; background: rgba(8,12,10,.96); padding: 4vh 5vh; border-radius: 2vh; font-size: calc(var(--t) * 2.8); line-height: 1.9; display: none; }
 #aiuto.mostra { display: block; }
-#aiuto h3 { font-family: var(--serif); font-size: calc(var(--u) * 4.4); margin-bottom: 1vh; }
+#aiuto h3 { font-family: var(--serif); font-size: calc(var(--t) * 4.4); margin-bottom: 1vh; }
 body.senza-testi .didascalia, body.senza-testi #tempo { display: none; }
 
 /* ---------- impostazioni (musica) ---------- */
@@ -262,8 +268,8 @@ body.senza-testi .didascalia, body.senza-testi #tempo { display: none; }
 #avvio .apri-imp:hover, #avvio .apri-imp:focus-visible { background: rgba(255,255,255,.2); border-color: var(--sole); outline: none; }
 #impostazioni { position: fixed; inset: 0; z-index: 30; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.62); }
 #impostazioni.mostra { display: flex; }
-#impostazioni .scheda { width: min(94vw, calc(var(--u) * 124)); max-height: 94vh; overflow: auto; background: linear-gradient(160deg, #13221b, #0a110e); border: .2vh solid rgba(255,255,255,.14); border-radius: 2.2vh; padding: calc(var(--u) * 2.8) calc(var(--u) * 4.4); font-size: calc(var(--u) * 2.4); line-height: 1.4; box-shadow: 0 3vh 9vh rgba(0,0,0,.7); }
-#impostazioni h3 { font-family: var(--serif); font-weight: 800; font-size: calc(var(--u) * 4.6); }
+#impostazioni .scheda { width: min(94vw, calc(var(--u) * 124)); max-height: 94vh; overflow: auto; background: linear-gradient(160deg, #13221b, #0a110e); border: .2vh solid rgba(255,255,255,.14); border-radius: 2.2vh; padding: calc(var(--u) * 2.8) calc(var(--u) * 4.4); font-size: calc(var(--t) * 2.4); line-height: 1.4; box-shadow: 0 3vh 9vh rgba(0,0,0,.7); }
+#impostazioni h3 { font-family: var(--serif); font-weight: 800; font-size: calc(var(--t) * 4.6); }
 #impostazioni h3 .evid { color: var(--sole); }
 #impostazioni .spiega { opacity: .8; margin: calc(var(--u) * .3) 0 calc(var(--u) * 1.4); }
 #impostazioni .elenco { display: flex; flex-direction: column; gap: calc(var(--u) * .35); }
@@ -277,7 +283,7 @@ body.senza-testi .didascalia, body.senza-testi #tempo { display: none; }
 #impostazioni button { font: 800 calc(var(--u) * 2.3) var(--sans); color: var(--crema); background: rgba(255,255,255,.12); border: .2vh solid rgba(255,255,255,.25); border-radius: 99px; padding: calc(var(--u) * .8) calc(var(--u) * 2.4); cursor: pointer; }
 #impostazioni button:hover:not(:disabled) { background: rgba(255,255,255,.22); border-color: var(--sole); }
 #impostazioni button:disabled { opacity: .25; cursor: default; }
-#impostazioni button.tondo { width: calc(var(--u) * 4); height: calc(var(--u) * 4); padding: 0; font-size: calc(var(--u) * 1.8); }
+#impostazioni button.tondo { width: calc(var(--u) * 4); height: calc(var(--u) * 4); padding: 0; font-size: calc(var(--t) * 1.8); }
 #impostazioni button.prova { background: var(--azzurro); color: #06100c; border-color: transparent; }
 #impostazioni .brano.suona button.prova { background: var(--sole); }
 #impostazioni button.primario { background: var(--sole); color: #1b1203; border-color: transparent; }
@@ -289,6 +295,26 @@ body.senza-testi .didascalia, body.senza-testi #tempo { display: none; }
 #impostazioni .riepilogo { margin-top: calc(var(--u) * 1.4); font-weight: 800; color: var(--sole); }
 #impostazioni .piede { display: flex; align-items: center; gap: calc(var(--u) * 1.6); margin-top: calc(var(--u) * 2); }
 #impostazioni .piede .nota-imp { flex: 1; font-size: .85em; opacity: .65; }
+
+/* ---------- telefono ---------- */
+body.telefono { --t: calc(var(--u) * 1.35); }
+body.telefono #tempo { display: none; }
+body.telefono .didascalia { bottom: var(--my); }
+body.telefono .contieni-box { bottom: calc(var(--my) + var(--u) * 8); }
+body.telefono .pannelli { bottom: calc(var(--my) + var(--u) * 9); }
+body.telefono .capitolo .testo { width: 66vw; }
+body.telefono .cap-frase { max-width: 60vw; }
+body.telefono #avvio .nota { display: none; }
+#avvio .nota-tocco { display: none; font-size: calc(var(--t) * 2.4); opacity: .8; line-height: 1.5; max-width: 90vw; }
+body.telefono #avvio .nota-tocco { display: block; }
+#gira { display: none; }
+@media (orientation: portrait) {
+  body.telefono #gira { display: flex; position: fixed; inset: 0; z-index: 50; flex-direction: column; align-items: center; justify-content: center; gap: 4vw; padding: 8vw; text-align: center;
+    background: radial-gradient(ellipse at center, #1a2c22 0%, #0a110e 75%); font-size: 5.4vw; font-weight: 800; line-height: 1.35; }
+  #gira .icona { font-size: 22vw; animation: gira-tel 2.4s ease-in-out infinite; }
+  #gira small { font-size: 4vw; font-weight: 600; opacity: .75; }
+}
+@keyframes gira-tel { 0%, 25% { transform: rotate(0); } 55%, 85% { transform: rotate(-90deg); } 100% { transform: rotate(0); } }
 </style>
 </head>
 <body>
@@ -317,8 +343,11 @@ body.senza-testi .didascalia, body.senza-testi #tempo { display: none; }
     <kbd>←</kbd> <kbd>→</kbd> indietro / avanti &nbsp;·&nbsp; <kbd>Spazio</kbd> pausa &nbsp;·&nbsp; <kbd>F</kbd> schermo intero &nbsp;·&nbsp; <kbd>PagSu</kbd> <kbd>PagGiù</kbd> capitoli<br>
     <kbd>M</kbd> musica sì / no &nbsp;·&nbsp; <kbd>+</kbd> <kbd>−</kbd> volume &nbsp;·&nbsp; <kbd>S</kbd> scegli la musica &nbsp;·&nbsp; <kbd>H</kbd> nascondi scritte &nbsp;·&nbsp; <kbd>L</kbd> modalità leggera &nbsp;·&nbsp; <kbd>?</kbd> aiuto
   </div>
+  <div class="nota-tocco">Tocca a <b>destra</b> per andare avanti, a <b>sinistra</b> per tornare indietro, al <b>centro</b> per la pausa</div>
   <button class="apri-imp" type="button">⚙ Impostazioni musica</button>
 </div>
+
+<div id="gira"><div class="icona">📱</div><div>Gira il telefono in orizzontale</div><small>La presentazione è fatta per lo schermo largo</small></div>
 
 <div id="aiuto">
   <h3>Comandi</h3>
@@ -364,11 +393,16 @@ body.senza-testi .didascalia, body.senza-testi #tempo { display: none; }
 
   // ------------------------------------------------------------ impostazioni
   const params = new URLSearchParams(location.search);
+  // smartphone: schermo piccolo e dito al posto del mouse (?telefono lo forza per le prove)
+  const TOCCO = matchMedia("(pointer: coarse)").matches;
+  const TELEFONO = params.has("telefono") || (TOCCO && Math.min(screen.width, screen.height) < 600);
+  if (TELEFONO) document.body.classList.add("telefono");
+  if (TOCCO || TELEFONO) document.querySelector("#avvio .invito").textContent = "Tocca per iniziare (con musica)";
   const VELOCE = params.has("veloce");
   const K = VELOCE ? 0.12 : 1;              // fattore durata (prove rapide)
   let leggero = params.has("leggero");
   if (leggero) document.body.classList.add("leggero");
-  const DUR = { intro: 14, mappa: 18, mese: 4.5, outro: 20, capitolo: 8.5, foto: 5.5, dittico: 7, trittico: 8, polaroid: 8, annuncio: 9 };
+  const DUR = { intro: 14, mappa: 19, mese: 4.5, outro: 20, capitolo: 8.5, foto: 5.5, dittico: 7, trittico: 8, polaroid: 8, annuncio: 9 };
   const MESI = ["G", "F", "M", "A", "M", "G", "L", "A", "S", "O", "N", "D"];
   const NOMI_MESI = ["Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno", "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"];
   const STAGIONE = m => [12, 1, 2].includes(m) ? "inverno" : m <= 5 ? "primavera" : m <= 8 ? "estate" : "autunno";
@@ -427,6 +461,14 @@ body.senza-testi .didascalia, body.senza-testi #tempo { display: none; }
   }
 
   // rimpicciolisce un testo finché non sta nello spazio (titoli lunghi, schermi 4:3)
+  const MESI_INTERI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+  const dataBreve = t => String(t).replace(/[A-Za-zÀ-ÿ]+/g, w => {
+    const i = MESI_INTERI.indexOf(w.toLowerCase());
+    if (i < 0) return w;
+    const b = MESI_INTERI[i].slice(0, 3);
+    return w[0] === w[0].toUpperCase() ? b[0].toUpperCase() + b.slice(1) : b;
+  });
+
   function adatta(nodo, maxAltezza) {
     if (!nodo) return;
     nodo.classList.add("misura");          // misura senza le rotazioni dell'animazione
@@ -614,6 +656,8 @@ body.senza-testi .didascalia, body.senza-testi #tempo { display: none; }
     mappa(s, ctx) {
       const M = DATI.mappa;
       const Z = DATI.zone || [];
+      const zonaDi = u => Z.findIndex(z => z.nome === u.zona);
+      const elenco = uscite.filter(u => u.pos);
       const d = el("div", "slide mappa");
       const g = sv("svg", { class: "grande", preserveAspectRatio: "xMidYMid meet" });
       g.appendChild(sv("use", { href: "#p-vicini", class: "mg-vicini" }));
@@ -622,26 +666,32 @@ body.senza-testi .didascalia, body.senza-testi #tempo { display: none; }
       g.appendChild(bordo);
       const pins = sv("g");
       g.appendChild(pins);
+      const etichette = sv("g");
+      g.appendChild(etichette);
       d.appendChild(g);
       d.appendChild(el("div", "velo-sx"));
-      // a sinistra l'elenco delle zone, sulla cartina un segnaposto numerato per zona
-      const t = el("div", "testo");
-      t.innerHTML = `<h2>${lettere("Dove ci hanno portato i nostri piedi", .6, .03)}</h2>
-        <div class="sotto compare" style="--rit:2s">${uscite.length} avventure in ${Z.length} zone d’Italia</div>
-        <ol class="zone">${Z.map((z, i) => `<li><span class="n">${i + 1}</span><span class="z-nome">${esc(z.nome)}</span><span class="z-quante">${z.uscite === 1 ? "1 uscita" : z.uscite + " uscite"}</span></li>`).join("")}</ol>`;
-      d.appendChild(t);
-      const righe = [...t.querySelectorAll(".zone li")];
-      // se l'elenco non entra (schermi 4:3), rimpicciolisce tutto il blocco
+      // titolo accanto al logo, sotto l'elenco di tutti i cammini in ordine di data
+      const tit = el("div", "titolo-mappa");
+      tit.innerHTML = `<h2>${lettere("Dove ci hanno portato i nostri piedi", .6, .03)}</h2>
+        <div class="sotto compare" style="--rit:2s">${elenco.length} cammini · sulla cartina, quanti per zona</div>`;
+      d.appendChild(tit);
+      const lista = el("ol", "cammini");
+      // elenco numerato da 1 a 17 in ordine di data (i numeri sui segnaposto contano i cammini della zona)
+      lista.innerHTML = elenco.map((u, i) =>
+        `<li><span class="n">${i + 1}</span><span class="c-data">${esc(dataBreve(u.data))}</span><span class="c-titolo">${esc(u.titolo)}</span></li>`).join("");
+      d.appendChild(lista);
+      const righe = [...lista.children];
       ctx.dopo = () => {
-        t.classList.add("misura");
+        adatta(tit.querySelector("h2"), tit.clientHeight * .72);
+        lista.classList.add("misura");
         righe.forEach(r => r.classList.add("on"));
-        let fs = parseFloat(getComputedStyle(t).fontSize);
-        for (let k = 0; k < 20 && (t.scrollHeight > t.clientHeight + 2 || righe.some(r => r.scrollWidth > r.clientWidth + 2)); k++) {
-          fs *= .94;
-          t.style.fontSize = fs + "px";
+        let fs = parseFloat(getComputedStyle(lista).fontSize);
+        for (let k = 0; k < 24 && (lista.scrollHeight > lista.clientHeight + 2 || righe.some(r => r.scrollWidth > r.clientWidth + 2)); k++) {
+          fs *= .95;
+          lista.style.fontSize = fs + "px";
         }
         righe.forEach(r => r.classList.remove("on"));
-        t.classList.remove("misura");
+        lista.classList.remove("misura");
       };
 
       // inquadrature: tutta l'Italia, poi zoom sulle zone (nella parte destra dello schermo)
@@ -653,14 +703,55 @@ body.senza-testi .didascalia, body.senza-testi #tempo { display: none; }
         return [x, minY + bh / 2 - vbH / 2, vbW, vbH];
       }
       const [ix, iy, iw, ih] = M.vista_italia;
-      const v0 = inquadra(ix, iy, iw, ih, .42, .97);
-      const pos = Z.length ? Z.map(z => z.pos) : uscite.filter(u => u.pos).map(u => u.pos);
+      const v0 = inquadra(ix, iy, iw, ih, .45, .97);
+      const pos = Z.length ? Z.map(z => z.pos) : elenco.map(u => u.pos);
       const xs = pos.map(p => p[0]), ys = pos.map(p => p[1]);
       const pad = 40;
-      const v1 = inquadra(Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) - Math.min(...xs) + 2 * pad, Math.max(...ys) - Math.min(...ys) + 2 * pad, .52, .96);
+      const v1 = inquadra(Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) - Math.min(...xs) + 2 * pad, Math.max(...ys) - Math.min(...ys) + 2 * pad, .6, .95);
       g.setAttribute("viewBox", v0.join(" "));
+      const raggio = n => 12 + 1.5 * (n - 1);
+
+      // etichette con il nome delle zone, messe dove non si sovrappongono a niente
+      function posizionaEtichette() {
+        const uPx = Math.min(innerHeight / 100, innerWidth * .0075) * (document.body.classList.contains("telefono") ? 1.35 : 1);
+        const pxU = innerHeight / v1[3];
+        const fs = 2.5 * uPx / pxU;
+        const lim = [v1[0] + v1[2] * .6, v1[1] + v1[3] * .02, v1[0] + v1[2] * .985, v1[1] + v1[3] * .97];
+        const ostacoli = Z.map(z => { const r = raggio(z.uscite) + 3; return [z.pos[0] - r, z.pos[1] - r, z.pos[0] + r, z.pos[1] + r]; });
+        const fatte = [];
+        const inters = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+        return Z.map((z, i) => {
+          const t = sv("text", { class: "mg-etichetta", "font-size": fs.toFixed(2), "stroke-width": (fs * .26).toFixed(2) });
+          t.textContent = z.breve || z.nome;
+          etichette.appendChild(t);
+          const [x, y] = z.pos, q = raggio(z.uscite) + fs * .35, q2 = q * .78;
+          // posizioni da provare: [x, y, ancoraggio, spostamento, costo base]. Prima quelle dritte,
+          // poi sotto/sopra partendo dal bordo del segnaposto, per ultime le diagonali (meno chiare)
+          const q3 = q * .45;
+          const prove = [[x + q, y, "start", ".35em", 0], [x - q, y, "end", ".35em", 0], [x, y - q, "middle", "0", 0], [x, y + q, "middle", ".8em", 0],
+            [x - q3, y + q, "start", ".8em", 150], [x + q3, y + q, "end", ".8em", 150], [x - q3, y - q, "start", "0", 150], [x + q3, y - q, "end", "0", 150],
+            [x + q2, y - q2, "start", "0", 700], [x - q2, y - q2, "end", "0", 700], [x + q2, y + q2, "start", ".75em", 700], [x - q2, y + q2, "end", ".75em", 700]];
+          let meglio = null, costoMin = Infinity;
+          for (const [px, py, anc, dy, base] of prove) {
+            t.setAttribute("x", px); t.setAttribute("y", py); t.setAttribute("text-anchor", anc); t.setAttribute("dy", dy);
+            const b = t.getBBox();
+            const box = [b.x - 3, b.y - 2, b.x + b.width + 3, b.y + b.height + 2];
+            let costo = base;
+            costo += Math.max(0, lim[0] - box[0]) * 400 + Math.max(0, box[2] - lim[2]) * 400 + Math.max(0, lim[1] - box[1]) * 400 + Math.max(0, box[3] - lim[3]) * 400;
+            ostacoli.forEach((o, j) => { if (j !== i) costo += inters(box, o) * 3; });
+            fatte.forEach(o => { costo += inters(box, o) * 3; });
+            if (costo < costoMin) { costoMin = costo; meglio = [px, py, anc, dy, box]; }
+            if (costo === 0) break;
+          }
+          const [px, py, anc, dy, box] = meglio;
+          t.setAttribute("x", px); t.setAttribute("y", py); t.setAttribute("text-anchor", anc); t.setAttribute("dy", dy);
+          fatte.push(box);
+          return t;
+        });
+      }
 
       ctx.avvia = () => {
+        const etich = posizionaEtichette();
         // l'Italia si disegna da sola
         const len = bordo.getTotalLength();
         bordo.style.strokeDasharray = len;
@@ -677,24 +768,40 @@ body.senza-testi .didascalia, body.senza-testi #tempo { display: none; }
           };
           requestAnimationFrame(step);
         }, 2800 * K);
-        // una zona alla volta: cade il segnaposto e compare la riga con lo stesso numero
-        const passo = 1150 * K, inizio = 5300 * K;
-        Z.forEach((z, i) => {
+        // un cammino alla volta, in ordine di data: compare la riga, il segnaposto della sua
+        // zona cade (la prima volta) o pulsa e cresce (se ci si torna)
+        const fatti = new Map();
+        const passo = 560 * K, inizio = 5200 * K;
+        elenco.forEach((u, i) => {
           ctx.timer(() => {
-            const [x, y] = z.pos;
-            const r = 12 + 1.5 * (z.uscite - 1);
-            pins.appendChild(sv("circle", { cx: x, cy: y, r: r + 3, class: "mg-onda" }));
-            const gz = sv("g", { class: "mg-zona" });
-            gz.appendChild(sv("circle", { cx: x, cy: y, r, class: "mg-pin" }));
-            const num = sv("text", { x, y, dy: ".36em", class: "mg-num", "font-size": (r * 1.2).toFixed(1) });
-            num.textContent = i + 1;
-            gz.appendChild(num);
-            pins.appendChild(gz);
+            const zi = zonaDi(u);
+            const [x, y] = zi >= 0 ? Z[zi].pos : u.pos;
+            let p = fatti.get(zi);
+            if (!p) {
+              const gz = sv("g", { class: "mg-zona" });
+              const c = sv("circle", { cx: x, cy: y, r: raggio(1), class: "mg-pin" });
+              const num = sv("text", { x, y, dy: ".36em", class: "mg-num" });
+              gz.append(c, num);
+              pins.appendChild(gz);
+              p = { c, num, visite: 0 };
+              fatti.set(zi, p);
+              if (etich[zi]) etich[zi].classList.add("on");
+            }
+            p.visite++;
+            p.num.textContent = p.visite;   // quanti cammini in questa zona
+            const r = raggio(p.visite);
+            p.c.setAttribute("r", r);
+            p.num.setAttribute("font-size", (r * 1.2).toFixed(1));
+            pins.insertBefore(sv("circle", { cx: x, cy: y, r: r + 3, class: "mg-onda" }), pins.firstChild);
             righe[i].classList.add("on");
             righe.forEach((rr, j) => rr.classList.toggle("ora", j === i));
+            etich.forEach((e, j) => e.classList.toggle("ora", j === zi));
           }, inizio + i * passo);
         });
-        ctx.timer(() => righe.forEach(rr => rr.classList.remove("ora")), inizio + Z.length * passo + 900 * K);
+        ctx.timer(() => {
+          righe.forEach(rr => rr.classList.remove("ora"));
+          etich.forEach(e => e.classList.remove("ora"));
+        }, inizio + elenco.length * passo + 900 * K);
       };
       return d;
     },
@@ -1040,6 +1147,7 @@ body.senza-testi .didascalia, body.senza-testi #tempo { display: none; }
     a.forEach(x => { x.preload = "auto"; });
     const traccia = [null, null], livello = [0, 0], obiettivo = [0, 0], vel = [1, 1];
     let cur = 0, idx = 0, ultimo = null, modo = "ciclo", acceso = true, duck = 1, prova = 1, partita = false, inAttesa = false;
+    let prossimoBrano = null;   // il brano che suonerà dopo: si carica in anticipo
     const applica = () => {
       for (let k = 0; k < 2; k++) {
         const v = livello[k] * imp.volume * duck * prova * (acceso ? 1 : 0) * (traccia[k]?.guadagno ?? 1);
@@ -1053,12 +1161,18 @@ body.senza-testi .didascalia, body.senza-testi #tempo { display: none; }
         else livello[k] = obiettivo[k];
         if (livello[k] === 0 && obiettivo[k] === 0 && !a[k].paused) a[k].pause();
       }
+      // il lettore libero carica già il brano successivo: online (GitHub Pages) la musica
+      // parte subito invece di aspettare il download dell'mp3
+      const k = 1 - cur;
+      if (prossimoBrano && a[k].paused && livello[k] === 0 && obiettivo[k] === 0 && !a[k].src.endsWith(prossimoBrano.file)) {
+        a[k].src = prossimoBrano.file;
+      }
       applica();
     }, 50);
     function suona(t, fade = 2.5) {
       const n = 1 - cur;
       traccia[n] = t;
-      a[n].src = t.file;
+      if (!a[n].src.endsWith(t.file)) a[n].src = t.file;   // se è già caricato, parte subito
       a[n].currentTime = 0;
       livello[n] = 0; obiettivo[n] = 1; vel[n] = 1 / fade;
       obiettivo[cur] = 0; vel[cur] = 1 / fade;
@@ -1067,20 +1181,30 @@ body.senza-testi .didascalia, body.senza-testi #tempo { display: none; }
       a[n].play().then(() => { inAttesa = false; }).catch(() => { inAttesa = true; });
     }
     function silenzio(fade = 2) { obiettivo[cur] = 0; vel[cur] = 1 / fade; }
-    // brano successivo della scaletta (o uno a caso); senza brani scelti: silenzio
+    // quale brano viene dopo (in sequenza o a caso), senza ancora suonarlo
+    function pianifica() {
+      const lista = scaletta();
+      if (!lista.length) return null;
+      if (imp.casuale && lista.length > 1) {
+        let n;
+        do { n = Math.floor(Math.random() * lista.length); } while (lista[n].file === ultimo);
+        return lista[n];
+      }
+      const pos = lista.findIndex(b => b.file === ultimo);
+      return lista[pos >= 0 ? (pos + 1) % lista.length : idx % lista.length];
+    }
+    // brano successivo della scaletta; senza brani scelti: silenzio
     function prossimo(fade = 3) {
       const lista = scaletta();
-      if (!lista.length) { silenzio(); return; }
-      let n;
-      if (imp.casuale && lista.length > 1) {
-        do { n = Math.floor(Math.random() * lista.length); } while (lista[n].file === ultimo);
-      } else {
-        const pos = lista.findIndex(b => b.file === ultimo);
-        n = pos >= 0 ? (pos + 1) % lista.length : idx % lista.length;
-      }
-      idx = n; ultimo = lista[n].file;
-      suona(lista[n], fade);
+      const valido = prossimoBrano && prossimoBrano.file !== ultimo && lista.some(b => b.file === prossimoBrano.file);
+      const t = valido ? prossimoBrano : pianifica();
+      if (!t) { silenzio(); prossimoBrano = null; return; }
+      idx = lista.findIndex(b => b.file === t.file);
+      ultimo = t.file;
+      suona(t, fade);
+      prossimoBrano = pianifica();
     }
+    prossimoBrano = pianifica();   // il primo brano si carica già durante la schermata iniziale
     a.forEach((x, k) => {
       x.addEventListener("timeupdate", () => {
         if (k !== cur || !x.duration) return;
@@ -1123,6 +1247,7 @@ body.senza-testi .didascalia, body.senza-testi #tempo { display: none; }
     function aggiorna() {
       salva();
       applica();
+      if (!imp.casuale || !prossimoBrano || !scaletta().some(b => b.file === prossimoBrano.file)) prossimoBrano = pianifica();
       if (!partita || modo !== "ciclo") return;
       const lista = scaletta();
       const presente = traccia[cur] && obiettivo[cur] > 0 && lista.some(b => b.file === traccia[cur].file);
@@ -1137,7 +1262,7 @@ body.senza-testi .didascalia, body.senza-testi #tempo { display: none; }
       aggiorna,
       ripristina() { imp = predefinite(); aggiorna(); },
       anteprima, fermaAnteprima,
-      avvia() { if (partita) return; partita = true; modo = "ciclo"; idx = 0; ultimo = null; prossimo(2); },
+      avvia() { if (partita) return; partita = true; modo = "ciclo"; prossimo(2); },
       riprova() { if (inAttesa && partita) a[cur].play().then(() => { inAttesa = false; }).catch(() => {}); },
       finale() {
         const f = perFile(imp.finale);
@@ -1151,7 +1276,8 @@ body.senza-testi .didascalia, body.senza-testi #tempo { display: none; }
       volume(d) { imp.volume = Math.max(0, Math.min(1, imp.volume + d)); acceso = true; salva(); applica(); return imp.volume; },
       abbassa(si) { duck = si ? .25 : 1; applica(); },
       stato: () => ({ brano: traccia[cur]?.titolo, modo, acceso, volume: imp.volume, inAttesa, tempo: a[cur].currentTime,
-        vol: a[cur].volume, scaletta: scaletta().map(b => b.titolo), casuale: imp.casuale, inProva }),
+        vol: a[cur].volume, scaletta: scaletta().map(b => b.titolo), casuale: imp.casuale, inProva, dopo: prossimoBrano?.titolo,
+        pronti: a.map(x => (x.src.split('/').pop() || '-') + ':' + x.readyState) }),
     };
   })();
 
@@ -1423,6 +1549,14 @@ body.senza-testi .didascalia, body.senza-testi #tempo { display: none; }
     pausaDaPannello = false;
   }
   avvio.querySelector(".apri-imp").addEventListener("click", e => { e.stopPropagation(); apriPannello(); });
+
+  // telefono e tablet: tocco a destra avanti, a sinistra indietro, al centro pausa
+  document.addEventListener("click", e => {
+    if (!(TOCCO || TELEFONO) || !avviata || pannelloAperto()) return;
+    if (e.target.closest("button, a, input, select, #impostazioni, #aiuto, #avvio")) return;
+    const x = e.clientX / innerWidth;
+    if (x < .3) precedente(); else if (x > .7) prossima(); else pausa();
+  });
 
   document.addEventListener("keydown", e => {
     if (pannelloAperto()) {
