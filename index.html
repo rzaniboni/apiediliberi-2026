@@ -398,6 +398,36 @@ body.telefono #avvio .nota-tocco { display: block; }
   const TELEFONO = params.has("telefono") || (TOCCO && Math.min(screen.width, screen.height) < 600);
   if (TELEFONO) document.body.classList.add("telefono");
   if (TOCCO || TELEFONO) document.querySelector("#avvio .invito").textContent = "Tocca per iniziare (con musica)";
+
+  // telefono: la presentazione gira dentro un riquadro che resta sempre orizzontale. Se il
+  // telefono è in verticale il riquadro è già ruotato: basta girarlo in mano, e funziona anche
+  // con il blocco della rotazione attivo o nei browser interni delle app (WhatsApp, Instagram…)
+  if (TELEFONO && !params.has("dentro")) {
+    const indirizzo = new URL(location.href);
+    indirizzo.searchParams.set("dentro", "");
+    indirizzo.searchParams.set("telefono", "");
+    document.body.innerHTML = "";
+    const riquadro = document.createElement("iframe");
+    riquadro.src = indirizzo.href;
+    riquadro.allow = "autoplay";
+    riquadro.title = document.title;
+    riquadro.style.cssText = "position:fixed;left:0;top:0;border:0;margin:0;transform-origin:0 0;background:#0a110e";
+    document.body.appendChild(riquadro);
+    const dimensiona = () => {
+      const W = innerWidth, H = innerHeight;
+      if (H > W) {   // verticale: riquadro largo H e alto W, ruotato di 90°
+        riquadro.style.width = H + "px"; riquadro.style.height = W + "px";
+        riquadro.style.transform = `translateX(${W}px) rotate(90deg)`;
+      } else {
+        riquadro.style.width = W + "px"; riquadro.style.height = H + "px";
+        riquadro.style.transform = "none";
+      }
+    };
+    dimensiona();
+    addEventListener("resize", dimensiona);
+    addEventListener("orientationchange", () => setTimeout(dimensiona, 300));
+    return;
+  }
   const VELOCE = params.has("veloce");
   const K = VELOCE ? 0.12 : 1;              // fattore durata (prove rapide)
   let leggero = params.has("leggero");
@@ -1465,7 +1495,7 @@ body.telefono #avvio .nota-tocco { display: block; }
     avviata = true;
     tAvvio = performance.now();
     avvio.classList.add("via");
-    document.documentElement.requestFullscreen?.().catch(() => {});
+    if (!params.has("dentro")) document.documentElement.requestFullscreen?.().catch(() => {});
     Musica.avvia();
     mostra(0);
   }
