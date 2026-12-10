@@ -6,15 +6,15 @@ const DATI = {
  "account": "@apiediliberi_",
  "statistiche": [
   {
-   "numero": 17,
+   "numero": 20,
    "testo": "avventure"
   },
   {
-   "numero": 12,
+   "numero": 15,
    "testo": "luoghi"
   },
   {
-   "numero": 288,
+   "numero": 428,
    "testo": "foto"
   },
   {
@@ -88,12 +88,7 @@ const DATI = {
      "h": 1440
     },
     {
-     "src": "media/2026-02-01_21-59-24_UTC_3.jpg",
-     "w": 1440,
-     "h": 1440
-    },
-    {
-     "src": "media/2026-02-01_21-59-24_UTC_5.jpg",
+     "src": "media/2026-02-01_21-59-24_UTC_4.jpg",
      "w": 1440,
      "h": 1440
     },
@@ -103,14 +98,19 @@ const DATI = {
      "h": 1440
     },
     {
-     "src": "media/2026-02-01_21-59-24_UTC_8.jpg",
+     "src": "media/2026-02-01_21-59-24_UTC_9.jpg",
      "w": 1440,
      "h": 1440
     },
     {
-     "src": "media/2026-02-01_21-59-24_UTC_10.jpg",
-     "w": 1440,
-     "h": 1440
+     "src": "media/storia_2026-02-01_22-01-19_UTC.jpg",
+     "w": 640,
+     "h": 1136
+    },
+    {
+     "src": "media/storia_2026-02-01_22-02-30_UTC.jpg",
+     "w": 1290,
+     "h": 2293
     }
    ],
    "pos": [
@@ -119,7 +119,7 @@ const DATI = {
    ],
    "fuoco": 60,
    "zona": "Rifugio Sebastiani e Marsia",
-   "foto_totali": 11
+   "foto_totali": 13
   },
   {
    "tipo": "uscita",
@@ -137,12 +137,7 @@ const DATI = {
      "h": 1911
     },
     {
-     "src": "media/2026-02-17_08-22-08_UTC_5.jpg",
-     "w": 1440,
-     "h": 1920
-    },
-    {
-     "src": "media/2026-02-17_08-22-08_UTC_8.jpg",
+     "src": "media/2026-02-17_08-22-08_UTC_6.jpg",
      "w": 1440,
      "h": 1920
     },
@@ -152,14 +147,26 @@ const DATI = {
      "h": 1911
     },
     {
-     "src": "media/2026-02-17_08-22-08_UTC_14.jpg",
-     "w": 1440,
-     "h": 1920
-    },
-    {
-     "src": "media/2026-02-17_08-22-08_UTC_17.jpg",
+     "src": "media/2026-02-17_08-22-08_UTC_16.jpg",
      "w": 1440,
      "h": 1911
+    },
+    {
+     "src": "media/storia_2026-02-14_14-16-23_UTC.jpg",
+     "w": 640,
+     "h": 1136
+    },
+    {
+     "src": "media/storia_2026-02-14_16-10-58_UTC.jpg",
+     "w": 1290,
+     "h": 2293
+    },
+    {
+     "src": "media/storia_2026-02-15_18-12-16_UTC.mp4",
+     "w": 360,
+     "h": 640,
+     "video": true,
+     "durata": 14.29
     }
    ],
    "pos": [
@@ -168,7 +175,7 @@ const DATI = {
    ],
    "fuoco": 50,
    "zona": "Rifugio Sebastiani e Marsia",
-   "foto_totali": 20
+   "foto_totali": 42
   },
   {
    "tipo": "uscita",
@@ -186,12 +193,7 @@ const DATI = {
      "h": 1185
     },
     {
-     "src": "media/2026-02-22_18-47-23_UTC_4.jpg",
-     "w": 1440,
-     "h": 1182
-    },
-    {
-     "src": "media/2026-02-22_18-47-23_UTC_7.jpg",
+     "src": "media/2026-02-22_18-47-23_UTC_6.jpg",
      "w": 1440,
      "h": 1185
     },
@@ -201,14 +203,9 @@ const DATI = {
      "h": 1185
     },
     {
-     "src": "media/2026-02-22_18-47-23_UTC_12.jpg",
+     "src": "media/2026-02-22_18-47-23_UTC_14.jpg",
      "w": 1440,
      "h": 1182
-    },
-    {
-     "src": "media/2026-02-22_18-47-23_UTC_15.jpg",
-     "w": 1440,
-     "h": 1185
     },
     {
      "src": "media/2026-02-22_18-47-23_UTC_18.mp4",
@@ -216,6 +213,16 @@ const DATI = {
      "h": 1080,
      "video": true,
      "durata": 14.33
+    },
+    {
+     "src": "media/storia_2026-02-22_09-28-56_UTC.jpg",
+     "w": 640,
+     "h": 1136
+    },
+    {
+     "src": "media/storia_2026-02-22_14-43-12_UTC.jpg",
+     "w": 640,
+     "h": 1136
     }
    ],
    "pos": [
@@ -223,7 +230,7 @@ const DATI = {
     -4121.0
    ],
    "zona": "Riviera di Ulisse",
-   "foto_totali": 17
+   "foto_totali": 26
   },
   {
    "tipo": "uscita",
@@ -290,12 +297,7 @@ const DATI = {
      "h": 1920
     },
     {
-     "src": "media/2026-03-16_08-43-01_UTC_8.jpg",
-     "w": 1440,
-     "h": 1920
-    },
-    {
-     "src": "media/2026-03-16_08-43-01_UTC_15.jpg",
+     "src": "media/2026-03-16_08-43-01_UTC_11.jpg",
      "w": 1440,
      "h": 1920
     },
@@ -305,14 +307,19 @@ const DATI = {
      "h": 1440
     },
     {
-     "src": "media/2026-03-16_12-57-48_UTC_8.jpg",
+     "src": "media/2026-03-16_12-57-48_UTC_11.jpg",
      "w": 1440,
      "h": 1440
     },
     {
-     "src": "media/2026-03-16_12-57-48_UTC_14.jpg",
-     "w": 1440,
-     "h": 1440
+     "src": "media/storia_2026-03-14_09-09-37_UTC.jpg",
+     "w": 1290,
+     "h": 2293
+    },
+    {
+     "src": "media/storia_2026-03-14_09-10-40_UTC.jpg",
+     "w": 1290,
+     "h": 2293
     }
    ],
    "pos": [
@@ -321,7 +328,7 @@ const DATI = {
    ],
    "fuoco": 80,
    "zona": "Cammino della Regina Camilla",
-   "foto_totali": 40
+   "foto_totali": 42
   },
   {
    "tipo": "uscita",
@@ -387,14 +394,9 @@ const DATI = {
      "h": 1911
     },
     {
-     "src": "media/2026-03-29_20-56-34_UTC_4.jpg",
+     "src": "media/2026-03-29_20-56-34_UTC_5.jpg",
      "w": 1440,
      "h": 1911
-    },
-    {
-     "src": "media/2026-03-29_20-56-34_UTC_6.jpg",
-     "w": 1440,
-     "h": 1920
     },
     {
      "src": "media/2026-03-29_20-56-34_UTC_8.jpg",
@@ -402,14 +404,19 @@ const DATI = {
      "h": 1600
     },
     {
-     "src": "media/2026-03-29_20-56-34_UTC_10.jpg",
-     "w": 1200,
-     "h": 1600
-    },
-    {
-     "src": "media/2026-03-29_20-56-34_UTC_12.jpg",
+     "src": "media/2026-03-29_20-56-34_UTC_11.jpg",
      "w": 1440,
      "h": 1911
+    },
+    {
+     "src": "media/storia_2026-03-29_20-58-18_UTC.jpg",
+     "w": 1290,
+     "h": 2293
+    },
+    {
+     "src": "media/storia_2026-03-29_21-00-10_UTC.jpg",
+     "w": 1290,
+     "h": 2293
     }
    ],
    "pos": [
@@ -418,7 +425,7 @@ const DATI = {
    ],
    "fuoco": 58,
    "zona": "Sabina · Via di Francesco",
-   "foto_totali": 13
+   "foto_totali": 18
   },
   {
    "tipo": "annuncio",
@@ -455,12 +462,7 @@ const DATI = {
      "h": 1920
     },
     {
-     "src": "media/2026-04-08_13-13-47_UTC_5.jpg",
-     "w": 1440,
-     "h": 1911
-    },
-    {
-     "src": "media/2026-04-08_13-13-47_UTC_8.jpg",
+     "src": "media/2026-04-08_13-13-47_UTC_6.jpg",
      "w": 1440,
      "h": 1920
     },
@@ -470,14 +472,19 @@ const DATI = {
      "h": 1600
     },
     {
-     "src": "media/2026-04-08_13-13-47_UTC_14.jpg",
+     "src": "media/2026-04-08_13-13-47_UTC_16.jpg",
      "w": 1440,
-     "h": 1920
+     "h": 1917
     },
     {
-     "src": "media/2026-04-08_13-13-47_UTC_17.jpg",
-     "w": 1440,
-     "h": 1911
+     "src": "media/storia_2026-04-04_11-02-12_UTC.jpg",
+     "w": 640,
+     "h": 1136
+    },
+    {
+     "src": "media/storia_2026-04-04_11-05-31_UTC.jpg",
+     "w": 640,
+     "h": 1136
     }
    ],
    "pos": [
@@ -486,7 +493,7 @@ const DATI = {
    ],
    "fuoco": 42,
    "zona": "Cammino della Regina Camilla",
-   "foto_totali": 20
+   "foto_totali": 23
   },
   {
    "tipo": "uscita",
@@ -504,14 +511,9 @@ const DATI = {
      "h": 1440
     },
     {
-     "src": "media/2026-04-13_14-17-58_UTC_5.jpg",
+     "src": "media/2026-04-13_14-17-58_UTC_6.jpg",
      "w": 1440,
      "h": 1440
-    },
-    {
-     "src": "media/2026-04-13_14-17-58_UTC_8.jpg",
-     "w": 1205,
-     "h": 1205
     },
     {
      "src": "media/2026-04-13_14-17-58_UTC_11.jpg",
@@ -519,14 +521,19 @@ const DATI = {
      "h": 1205
     },
     {
-     "src": "media/2026-04-13_14-17-58_UTC_14.jpg",
+     "src": "media/2026-04-13_14-17-58_UTC_16.jpg",
      "w": 1205,
      "h": 1205
     },
     {
-     "src": "media/2026-04-13_14-17-58_UTC_17.jpg",
-     "w": 1205,
-     "h": 1205
+     "src": "media/storia_2026-04-11_19-05-58_UTC.jpg",
+     "w": 640,
+     "h": 1136
+    },
+    {
+     "src": "media/storia_2026-04-13_14-25-38_UTC.jpg",
+     "w": 1290,
+     "h": 2293
     }
    ],
    "pos": [
@@ -535,7 +542,7 @@ const DATI = {
    ],
    "fuoco": 45,
    "zona": "Costa dei Trabocchi e Majella",
-   "foto_totali": 20
+   "foto_totali": 34
   },
   {
    "tipo": "uscita",
@@ -589,6 +596,30 @@ const DATI = {
   {
    "tipo": "uscita",
    "mese": 5,
+   "data": "10 maggio",
+   "titolo": "Race for the Cure",
+   "luogo": "Roma · Circo Massimo",
+   "etichetta": "Squadra FederTrek «Cammina con noi»",
+   "frase": "Camminare accanto a chi ogni giorno affronta la sfida per la vita.",
+   "cover": "media/storia_2026-05-10_07-59-12_UTC.jpg",
+   "media": [
+    {
+     "src": "media/storia_2026-05-10_08-00-09_UTC.jpg",
+     "w": 640,
+     "h": 1136
+    }
+   ],
+   "pos": [
+    928.2,
+    -4189.0
+   ],
+   "fuoco": 40,
+   "zona": "Roma",
+   "foto_totali": 2
+  },
+  {
+   "tipo": "uscita",
+   "mese": 5,
    "data": "24 maggio",
    "titolo": "Da Vallecorsa a Castro dei Volsci",
    "luogo": "Valle dell’Amaseno",
@@ -602,14 +633,9 @@ const DATI = {
      "h": 900
     },
     {
-     "src": "media/2026-05-25_15-28-23_UTC_5.jpg",
-     "w": 1536,
-     "h": 1157
-    },
-    {
-     "src": "media/2026-05-25_15-28-23_UTC_8.jpg",
-     "w": 3024,
-     "h": 2278
+     "src": "media/2026-05-25_15-28-23_UTC_6.jpg",
+     "w": 2084,
+     "h": 1570
     },
     {
      "src": "media/2026-05-25_15-28-23_UTC_11.jpg",
@@ -617,14 +643,19 @@ const DATI = {
      "h": 2278
     },
     {
-     "src": "media/2026-05-25_15-28-23_UTC_14.jpg",
-     "w": 3024,
-     "h": 2278
+     "src": "media/2026-05-25_15-28-23_UTC_16.jpg",
+     "w": 4096,
+     "h": 3086
     },
     {
-     "src": "media/2026-05-25_15-28-23_UTC_17.jpg",
-     "w": 1500,
-     "h": 1130
+     "src": "media/storia_2026-05-25_08-29-28_UTC.jpg",
+     "w": 1290,
+     "h": 2293
+    },
+    {
+     "src": "media/storia_2026-05-25_08-48-05_UTC.jpg",
+     "w": 1290,
+     "h": 2293
     }
    ],
    "pos": [
@@ -633,7 +664,7 @@ const DATI = {
    ],
    "fuoco": 100,
    "zona": "Cammino della Regina Camilla",
-   "foto_totali": 20
+   "foto_totali": 39
   },
   {
    "tipo": "uscita",
@@ -700,7 +731,7 @@ const DATI = {
      "h": 3086
     },
     {
-     "src": "media/2026-06-15_20-12-05_UTC_5.jpg",
+     "src": "media/2026-06-15_20-12-05_UTC_6.jpg",
      "w": 3024,
      "h": 2278
     },
@@ -712,24 +743,24 @@ const DATI = {
      "durata": 13.9
     },
     {
-     "src": "media/2026-06-15_20-12-05_UTC_9.jpg",
-     "w": 3024,
-     "h": 2268
-    },
-    {
      "src": "media/2026-06-15_20-12-05_UTC_12.jpg",
      "w": 3072,
      "h": 2304
     },
     {
-     "src": "media/2026-06-15_20-12-05_UTC_15.jpg",
-     "w": 1543,
-     "h": 1162
+     "src": "media/2026-06-15_20-12-05_UTC_16.jpg",
+     "w": 1130,
+     "h": 851
     },
     {
-     "src": "media/2026-06-15_20-12-05_UTC_18.jpg",
-     "w": 1536,
-     "h": 1157
+     "src": "media/storia_2026-06-13_17-34-55_UTC.jpg",
+     "w": 640,
+     "h": 1136
+    },
+    {
+     "src": "media/storia_2026-06-13_17-57-16_UTC.jpg",
+     "w": 1290,
+     "h": 2293
     }
    ],
    "pos": [
@@ -738,7 +769,7 @@ const DATI = {
    ],
    "fuoco": 60,
    "zona": "Rifugio Sebastiani e Marsia",
-   "foto_totali": 19
+   "foto_totali": 34
   },
   {
    "tipo": "uscita",
@@ -761,17 +792,7 @@ const DATI = {
      "h": 3472
     },
     {
-     "src": "media/2026-07-12_15-40-29_UTC_4.jpg",
-     "w": 2604,
-     "h": 3472
-    },
-    {
      "src": "media/2026-07-12_15-40-29_UTC_5.jpg",
-     "w": 2604,
-     "h": 3472
-    },
-    {
-     "src": "media/2026-07-12_15-40-29_UTC_6.jpg",
      "w": 2604,
      "h": 3472
     },
@@ -786,6 +807,16 @@ const DATI = {
      "h": 480,
      "video": true,
      "durata": 9.4
+    },
+    {
+     "src": "media/storia_2026-07-12_15-43-18_UTC.jpg",
+     "w": 1290,
+     "h": 2293
+    },
+    {
+     "src": "media/storia_2026-07-12_15-44-03_UTC.jpg",
+     "w": 1290,
+     "h": 2293
     }
    ],
    "pos": [
@@ -794,7 +825,63 @@ const DATI = {
    ],
    "fuoco": 40,
    "zona": "Rifugio Sebastiani e Marsia",
-   "foto_totali": 8
+   "foto_totali": 11
+  },
+  {
+   "tipo": "uscita",
+   "mese": 8,
+   "data": "1–2 agosto",
+   "titolo": "Weekend nella Valle del Sagittario",
+   "luogo": "Gole del Sagittario · Castrovalva · Monte Godi",
+   "etichetta": "Iniziamo agosto con gli scarponi ai piedi",
+   "frase": "Tra le gole e Castrovalva, poi su fino ai 2011 metri del Monte Godi… sempre in compagnia dei cervi!",
+   "cover": "media/storia_2026-08-02_04-26-17_UTC.jpg",
+   "media": [
+    {
+     "src": "media/storia_2026-08-01_13-21-33_UTC.jpg",
+     "w": 640,
+     "h": 1136
+    },
+    {
+     "src": "media/storia_2026-08-02_04-17-43_UTC.mp4",
+     "w": 360,
+     "h": 640,
+     "video": true,
+     "durata": 11.28
+    },
+    {
+     "src": "media/storia_2026-08-02_04-19-43_UTC.jpg",
+     "w": 640,
+     "h": 1136
+    },
+    {
+     "src": "media/storia_2026-08-03_05-47-58_UTC.jpg",
+     "w": 640,
+     "h": 1136
+    },
+    {
+     "src": "media/storia_2026-08-03_06-43-01_UTC.jpg",
+     "w": 640,
+     "h": 1136
+    },
+    {
+     "src": "media/storia_2026-08-03_06-50-26_UTC.jpg",
+     "w": 1170,
+     "h": 2080
+    },
+    {
+     "src": "media/storia_2026-08-03_15-20-53_UTC.jpg",
+     "w": 640,
+     "h": 1136
+    }
+   ],
+   "pos": [
+    1030.0,
+    -4192.0
+   ],
+   "fuoco": 40,
+   "zona": "Valle del Sagittario e Monte Godi",
+   "foto_totali": 21
   },
   {
    "tipo": "uscita",
@@ -812,12 +899,7 @@ const DATI = {
      "h": 752
     },
     {
-     "src": "media/2026-09-20_08-56-37_UTC_3.jpg",
-     "w": 1104,
-     "h": 752
-    },
-    {
-     "src": "media/2026-09-20_08-56-37_UTC_5.jpg",
+     "src": "media/2026-09-20_08-56-37_UTC_4.jpg",
      "w": 1104,
      "h": 752
     },
@@ -827,14 +909,19 @@ const DATI = {
      "h": 752
     },
     {
-     "src": "media/2026-09-20_08-56-37_UTC_8.jpg",
+     "src": "media/2026-09-20_08-56-37_UTC_9.jpg",
      "w": 1104,
      "h": 752
     },
     {
-     "src": "media/2026-09-20_08-56-37_UTC_10.jpg",
-     "w": 1104,
-     "h": 752
+     "src": "media/storia_2026-09-20_09-01-22_UTC.jpg",
+     "w": 1290,
+     "h": 2293
+    },
+    {
+     "src": "media/storia_2026-09-20_09-03-21_UTC.jpg",
+     "w": 640,
+     "h": 1136
     }
    ],
    "pos": [
@@ -842,7 +929,7 @@ const DATI = {
     -4216.0
    ],
    "zona": "Rifugio Sebastiani e Marsia",
-   "foto_totali": 11
+   "foto_totali": 15
   },
   {
    "tipo": "uscita",
@@ -860,14 +947,9 @@ const DATI = {
      "h": 1328
     },
     {
-     "src": "media/2026-10-05_17-28-50_UTC_5.jpg",
-     "w": 3024,
-     "h": 3024
-    },
-    {
-     "src": "media/2026-10-05_17-28-50_UTC_8.jpg",
-     "w": 1544,
-     "h": 1544
+     "src": "media/2026-10-05_17-28-50_UTC_6.jpg",
+     "w": 1200,
+     "h": 1200
     },
     {
      "src": "media/2026-10-05_17-28-50_UTC_11.jpg",
@@ -875,14 +957,26 @@ const DATI = {
      "h": 1199
     },
     {
-     "src": "media/2026-10-05_17-28-50_UTC_14.jpg",
+     "src": "media/2026-10-05_17-28-50_UTC_16.jpg",
      "w": 2048,
      "h": 2048
     },
     {
-     "src": "media/2026-10-05_17-28-50_UTC_17.jpg",
-     "w": 2048,
-     "h": 2048
+     "src": "media/storia_2026-10-04_09-00-43_UTC.jpg",
+     "w": 640,
+     "h": 1136
+    },
+    {
+     "src": "media/storia_2026-10-04_12-07-39_UTC.mp4",
+     "w": 576,
+     "h": 1024,
+     "video": true,
+     "durata": 19.9
+    },
+    {
+     "src": "media/storia_2026-10-04_12-26-19_UTC.jpg",
+     "w": 1290,
+     "h": 2293
     }
    ],
    "pos": [
@@ -891,24 +985,31 @@ const DATI = {
    ],
    "fuoco": 95,
    "zona": "Sabina · Via di Francesco",
-   "foto_totali": 20
+   "foto_totali": 38
   },
   {
-   "tipo": "annuncio",
+   "tipo": "uscita",
    "mese": 10,
-   "data": "10 ottobre",
-   "titolo": "Giornata Nazionale del Camminare",
-   "luogo": "CarpiCAMMINAparchi · Parchi di Carpi",
-   "etichetta": "In programma…",
-   "frase": "",
-   "cover": "media/2026-01-24_12-38-44_UTC.jpg",
+   "data": "24 ottobre",
+   "titolo": "Sul Cammino dei Briganti",
+   "luogo": "Sante Marie · Marsica",
+   "etichetta": "Una giornata con un camminatore eretico",
+   "frase": "In cammino con Paolo Piacentini e il sindaco di Sante Marie: che splendida giornata!",
+   "cover": "media/storia_2026-10-24_15-28-58_UTC.jpg",
    "media": [
     {
-     "src": "media/2026-01-24_12-38-44_UTC.jpg",
-     "w": 1347,
-     "h": 1679
+     "src": "media/storia_2026-10-24_15-28-58_UTC.jpg",
+     "w": 1290,
+     "h": 2293
     }
-   ]
+   ],
+   "pos": [
+    981.0,
+    -4210.0
+   ],
+   "fuoco": 10,
+   "zona": "Rifugio Sebastiani e Marsia",
+   "foto_totali": 1
   }
  ],
  "mappa": {
@@ -944,13 +1045,14 @@ const DATI = {
     2,
     6,
     7,
-    9
+    9,
+    10
    ],
    "breve": "Sebastiani e Marsia",
-   "uscite": 5,
+   "uscite": 6,
    "pos": [
-    993.9,
-    -4211.2
+    991.8,
+    -4211.0
    ]
   },
   {
@@ -1005,13 +1107,14 @@ const DATI = {
   {
    "nome": "Roma",
    "mesi": [
-    4
+    4,
+    5
    ],
    "breve": "Roma",
-   "uscite": 1,
+   "uscite": 2,
    "pos": [
-    928.9,
-    -4190.0
+    928.5,
+    -4189.5
    ]
   },
   {
@@ -1024,6 +1127,18 @@ const DATI = {
    "pos": [
     841.2,
     -4422.0
+   ]
+  },
+  {
+   "nome": "Valle del Sagittario e Monte Godi",
+   "mesi": [
+    8
+   ],
+   "breve": "Sagittario e Godi",
+   "uscite": 1,
+   "pos": [
+    1030.0,
+    -4192.0
    ]
   }
  ]
