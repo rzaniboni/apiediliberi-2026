@@ -14,7 +14,7 @@ const DATI = {
    "testo": "luoghi"
   },
   {
-   "numero": 460,
+   "numero": 466,
    "testo": "foto"
   },
   {
@@ -371,19 +371,19 @@ const DATI = {
    "cover": "media/2026-04-13_14-17-58_UTC_1.jpg",
    "media": [
     {
+     "src": "media/trabocchi_2026_WhatsApp_Image_2026-12-11_at_11.18.12.jpg",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "media/trabocchi_2026_WhatsApp_Image_2026-12-11_at_11.22.57.jpg",
+     "w": 1080,
+     "h": 810
+    },
+    {
      "src": "media/2026-04-13_14-17-58_UTC_4.jpg",
      "w": 1440,
      "h": 1440
-    },
-    {
-     "src": "media/2026-04-13_14-17-58_UTC_20.jpg",
-     "w": 1440,
-     "h": 1440
-    },
-    {
-     "src": "media/storia_2026-04-13_14-21-41_UTC.jpg",
-     "w": 1290,
-     "h": 2293
     }
    ],
    "pos": [
@@ -392,7 +392,7 @@ const DATI = {
    ],
    "fuoco": 45,
    "zona": "Costa dei Trabocchi e Majella",
-   "foto_totali": 34
+   "foto_totali": 40
   },
   {
    "tipo": "uscita",
@@ -1063,8 +1063,8 @@ const DATI = {
      "12 km",
      "7 h"
     ],
-    "cover": "media/fb_2026-08-09_villalago_10.jpg",
-    "fuoco": 59,
+    "cover": "media/laghetti_percile_WhatsApp_Image_2026-12-11_at_11.42.09.jpg",
+    "fuoco": 55,
     "pos": [
      959.4,
      -4210.0
@@ -1156,8 +1156,8 @@ const DATI = {
      "9 km",
      "6 h"
     ],
-    "cover": "media/2026-10-05_17-28-50_UTC_11.jpg",
-    "fuoco": 46,
+    "cover": "media/castelnuovo_di_farfa_WhatsApp_Image_2026-12-11_at_11.46.36.jpg",
+    "fuoco": 60,
     "pos": [
      946.8,
      -4223.0
@@ -1242,8 +1242,8 @@ const DATI = {
      "↑ 175 m",
      "5,5 km"
     ],
-    "cover": "media/2026-03-16_06-19-50_UTC_9.jpg",
-    "fuoco": 63,
+    "cover": "media/holistic_walking_2027_WhatsApp_Image_2026-12-11_at_11.12.22.jpg",
+    "fuoco": 62,
     "pos": [
      885.1,
      -4216.0
@@ -1287,8 +1287,8 @@ const DATI = {
      "13 km",
      "7 h"
     ],
-    "cover": "media/2026-02-01_21-59-24_UTC_10.jpg",
-    "fuoco": 55,
+    "cover": "media/2026-06-15_20-12-05_UTC_14.jpg",
+    "fuoco": 72,
     "pos": [
      998.0,
      -4218.0
@@ -1308,8 +1308,8 @@ const DATI = {
     "tecnici": [
      "E"
     ],
-    "cover": "media/2026-03-29_20-56-34_UTC_7.jpg",
-    "fuoco": 64,
+    "cover": "media/holistic_walking_2027_WhatsApp_Image_2026-12-11_at_11.10.08.jpg",
+    "fuoco": 61,
     "pos": [
      995.8,
      -4177.0

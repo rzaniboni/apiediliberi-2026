@@ -322,6 +322,14 @@ body.senza-testi .didascalia, body.senza-testi #tempo { display: none; }
 /* ---------- impostazioni (musica) ---------- */
 #avvio .apri-imp { font: 800 calc(var(--u) * 2.6) var(--sans); color: var(--crema); background: rgba(255,255,255,.1); border: .25vh solid rgba(255,255,255,.35); border-radius: 99px; padding: calc(var(--u) * 1.2) calc(var(--u) * 3.2); cursor: pointer; transition: background .2s, border-color .2s; }
 #avvio .apri-imp:hover, #avvio .apri-imp:focus-visible { background: rgba(255,255,255,.2); border-color: var(--sole); outline: none; }
+/* scelta della parte da proiettare, sulla schermata iniziale */
+#avvio .parti { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) * 1.4); max-width: 92vw; }
+#avvio .parti button { font: 800 calc(var(--u) * 2.4) var(--sans); color: var(--crema); background: rgba(255,255,255,.08); border: .25vh solid rgba(255,255,255,.3); border-radius: 99px; padding: calc(var(--u) * 1) calc(var(--u) * 2.6); cursor: pointer; opacity: .75; transition: background .2s, border-color .2s, opacity .2s; }
+#avvio .parti button small { font-weight: 600; opacity: .7; }
+#avvio .parti button:hover, #avvio .parti button:focus-visible { opacity: 1; background: rgba(255,255,255,.16); outline: none; }
+#avvio .parti button[aria-checked="true"] { opacity: 1; border-color: var(--sole); background: rgba(240,180,60,.18); }
+body.verticale #avvio .parti { display: grid; grid-template-columns: 1fr 1fr; }
+body.telefono #avvio .parti button { font-size: calc(var(--t) * 2.3); padding: calc(var(--t) * .9) calc(var(--t) * 1.6); }
 #impostazioni { position: fixed; inset: 0; z-index: 30; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.62); }
 #impostazioni.mostra { display: flex; }
 #impostazioni .scheda { width: min(94vw, calc(var(--u) * 124)); max-height: 94vh; overflow: auto; background: linear-gradient(160deg, #13221b, #0a110e); border: .2vh solid rgba(255,255,255,.14); border-radius: 2.2vh; padding: calc(var(--u) * 2.8) calc(var(--u) * 4.4); font-size: calc(var(--t) * 2.4); line-height: 1.4; box-shadow: 0 3vh 9vh rgba(0,0,0,.7); }
@@ -389,7 +397,12 @@ body.verticale .pannelli .pannello:first-child, body.verticale .pannelli.n2 .pan
 body.verticale .pannelli.n2 { grid-template-rows: 1fr 1fr; }
 body.verticale .polaroid { width: min(56vw, 30vh); }
 /* capitolo: la copertina sta tutta nella parte alta, i testi sotto */
-body.verticale .capitolo .cornice { bottom: 44%; -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, #000 82%, transparent 100%); }
+body.verticale .capitolo .cornice { bottom: 44%; }
+/* la foto sfuma nello sfondo sfocato: la maschera sta sullo sfondo (fermo) sopra la cornice, non sulla cornice.
+   Con la maschera sulla cornice alcuni telefoni ridisegnavano a pezzi lo zoom della copertina:
+   un riquadro con la foto a un ingrandimento diverso dal resto. */
+.capitolo .sotto-testi { position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 45.9%, #000 56%); mask-image: linear-gradient(180deg, transparent 45.9%, #000 56%); }
 body.verticale .capitolo .ombra-sx { background: linear-gradient(0deg, rgba(8,13,11,.92) 0%, rgba(8,13,11,.84) 44%, rgba(8,13,11,.35) 50%, transparent 58%); }
 body.verticale .capitolo .ombra-giu { display: none; }
 body.verticale .capitolo .numerone { font-size: calc(var(--u) * 30); top: calc(var(--my) - var(--u) * 3); }
@@ -447,6 +460,7 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
 <div id="avvio">
   <div class="logo-slot"></div>
   <div class="titolone">Il nostro <span class="evid">2026</span></div>
+  <div class="parti" role="radiogroup" aria-label="Cosa proiettare"></div>
   <div class="play"></div>
   <div class="invito">Clicca o premi un tasto per iniziare (con musica)</div>
   <div class="nota">
@@ -519,9 +533,19 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
   if (leggero) document.body.classList.add("leggero");
   const DUR = { intro: 14, mappa: 14, mese: 4.5, outro: 20, capitolo: 7, foto: 5.5, dittico: 7, trittico: 8, polaroid: 8, annuncio: 9, festa: 14,
                 anno2027: 11, attivita: 6, chiusura2027: 9 };
-  // calendario 2027 (dopo il 2026); con ?solo2027 la presentazione mostra solo questa parte, in ciclo
+  // calendario 2027 (dopo il 2026)
   const ATT = DATI.anno2027 ? DATI.anno2027.attivita : [];
-  const SOLO2027 = params.has("solo2027") && ATT.length > 0;
+  // parte da proiettare, in ciclo: tutto, solo le uscite 2026, solo la festa o solo il calendario 2027.
+  // Si sceglie con le pillole della schermata iniziale e resta salvata su questo computer;
+  // ?parte=tutto|2026|festa|2027 nell'URL vince (?solo2027 vale come ?parte=2027)
+  const PARTI = { tutto: "Tutto", "2026": "Le uscite 2026", festa: "La festa", "2027": "Il calendario 2027" };
+  const ORDINE_PARTI = ["tutto", "2026", "festa", "2027"];   // le chiavi "2026"/"2027" da sole andrebbero in testa
+  const CHIAVE_PARTE = "apiediliberi-parte";
+  const parteValida = p => Object.hasOwn(PARTI, p ?? "") && (p !== "2027" || ATT.length > 0) && (p !== "festa" || !!DATI.festa);
+  let parte = params.has("solo2027") ? "2027" : params.get("parte");
+  if (!parteValida(parte)) { try { parte = localStorage.getItem(CHIAVE_PARTE); } catch (e) { parte = null; } }
+  if (!parteValida(parte)) parte = "tutto";
+  let SOLO2027 = parte === "2027";
   const MESI = ["G", "F", "M", "A", "M", "G", "L", "A", "S", "O", "N", "D"];
   const NOMI_MESI = ["Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno", "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"];
   const STAGIONE = m => [12, 1, 2].includes(m) ? "inverno" : m <= 5 ? "primavera" : m <= 8 ? "estate" : "autunno";
@@ -570,11 +594,13 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
     </div></div></div>`;
   }
   document.getElementById("marchio").innerHTML = logo(false);
-  document.querySelector("#avvio .logo-slot").innerHTML = logo(true, SOLO2027 ? "2027" : "2026");
-  if (SOLO2027) {
-    document.querySelector("#avvio .titolone .evid").textContent = "2027";
-    document.title = "A piedi liberi · Il nostro 2027";
+  function aggiornaAvvio() {
+    const anno = SOLO2027 ? "2027" : "2026";
+    document.querySelector("#avvio .logo-slot").innerHTML = logo(true, anno);
+    document.querySelector("#avvio .titolone .evid").textContent = anno;
+    document.title = "A piedi liberi · Il nostro " + anno;
   }
+  aggiornaAvvio();
 
   // testo che entra lettera per lettera
   function lettere(testo, ritardo = 0, passo = 0.035) {
@@ -621,79 +647,92 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
   const slides = [];
   const inizioCapitolo = [];
 
-  slides.push({ tipo: "intro", durata: DUR.intro });
   // slide mappa: le righe dell'elenco compaiono una alla volta dopo 5,2 s; il passo si adatta
   // alla durata (min 0,3 s a riga) e, se non basta, la slide si allunga quanto serve
   const nMappa = uscite.filter(u => u.pos).length;
   const passoMappa = Math.max(300, Math.min(560, (DUR.mappa * 1000 - 5200 - 2500) / Math.max(1, nMappa)));
-  if (DATI.mappa) slides.push({ tipo: "mappa", durata: Math.max(DUR.mappa, (5200 + nMappa * passoMappa + 2500) / 1000) });
 
-  let meseCorrente = null;
-  let gruppi3 = 0;
-  DATI.capitoli.forEach(cap => {
-    inizioCapitolo.push(slides.length);
-    if (cap.mese !== meseCorrente) {
-      meseCorrente = cap.mese;
-      const quante = uscite.filter(c => c.mese === cap.mese).length;
-      slides.push({ tipo: "mese", mese: cap.mese, quante, cover: cap.cover, durata: DUR.mese });
-    }
-    if (cap.tipo === "annuncio") {
-      const m = cap.media[0];
-      slides.push({ tipo: "annuncio", cap, media: m, durata: m.video ? m.durata : DUR.annuncio });
-      return;
-    }
-    const n = uscite.indexOf(cap) + 1;
-    slides.push({ tipo: "capitolo", cap, numero: n, durata: DUR.capitolo });
+  // riempie slides e inizioCapitolo con la parte scelta (si rifà se si cambia scelta prima di partire)
+  function sequenza(p) {
+    slides.length = 0;
+    inizioCapitolo.length = 0;
+    const con2026 = p === "tutto" || p === "2026";
+    const conFesta = (p === "tutto" || p === "festa") && !!DATI.festa;
+    const con2027 = (p === "tutto" || p === "2027") && ATT.length > 0;
 
-    // foto verticali/quadrate raggruppate a rotazione: 1 singola, poi gruppi da 3
-    // (i gruppi da 3 si alternano fra trittico e polaroid)
-    const ciclo = [1, 3, 3];
-    let passo = 0;
-    const coda = [];
-    const svuota = finale => {
-      while (coda.length) {
-        const quante = ciclo[passo % ciclo.length];
-        if (coda.length < quante && !finale) return;
-        const gruppo = coda.splice(0, Math.min(quante, coda.length));
-        passo++;
-        if (gruppo.length === 1) slides.push({ tipo: "foto", cap, media: gruppo[0], durata: DUR.foto });
-        else if (gruppo.length === 2) slides.push({ tipo: "dittico", cap, media: gruppo, durata: DUR.dittico });
-        else {
-          const tipo = (gruppi3++ % 2) ? "polaroid" : "trittico";
-          slides.push({ tipo, cap, media: gruppo, durata: DUR[tipo] });
+    if (con2026) {
+      slides.push({ tipo: "intro", durata: DUR.intro });
+      if (DATI.mappa) slides.push({ tipo: "mappa", durata: Math.max(DUR.mappa, (5200 + nMappa * passoMappa + 2500) / 1000) });
+
+      let meseCorrente = null;
+      let gruppi3 = 0;
+      DATI.capitoli.forEach(cap => {
+        inizioCapitolo.push(slides.length);
+        if (cap.mese !== meseCorrente) {
+          meseCorrente = cap.mese;
+          const quante = uscite.filter(c => c.mese === cap.mese).length;
+          slides.push({ tipo: "mese", mese: cap.mese, quante, cover: cap.cover, durata: DUR.mese });
         }
-      }
-    };
-    cap.media.forEach(m => {
-      if (m.video) {
+        if (cap.tipo === "annuncio") {
+          const m = cap.media[0];
+          slides.push({ tipo: "annuncio", cap, media: m, durata: m.video ? m.durata : DUR.annuncio });
+          return;
+        }
+        const n = uscite.indexOf(cap) + 1;
+        slides.push({ tipo: "capitolo", cap, numero: n, durata: DUR.capitolo });
+
+        // foto verticali/quadrate raggruppate a rotazione: 1 singola, poi gruppi da 3
+        // (i gruppi da 3 si alternano fra trittico e polaroid)
+        const ciclo = [1, 3, 3];
+        let passo = 0;
+        const coda = [];
+        const svuota = finale => {
+          while (coda.length) {
+            const quante = ciclo[passo % ciclo.length];
+            if (coda.length < quante && !finale) return;
+            const gruppo = coda.splice(0, Math.min(quante, coda.length));
+            passo++;
+            if (gruppo.length === 1) slides.push({ tipo: "foto", cap, media: gruppo[0], durata: DUR.foto });
+            else if (gruppo.length === 2) slides.push({ tipo: "dittico", cap, media: gruppo, durata: DUR.dittico });
+            else {
+              const tipo = (gruppi3++ % 2) ? "polaroid" : "trittico";
+              slides.push({ tipo, cap, media: gruppo, durata: DUR[tipo] });
+            }
+          }
+        };
+        cap.media.forEach(m => {
+          if (m.video) {
+            svuota(true);
+            slides.push({ tipo: "video", cap, media: m, durata: Math.max(4, m.durata) });
+          } else if (m.w / m.h < 1.15) {
+            coda.push(m);
+            svuota(false);
+          } else {
+            slides.push({ tipo: "foto", cap, media: m, durata: DUR.foto });
+          }
+        });
         svuota(true);
-        slides.push({ tipo: "video", cap, media: m, durata: Math.max(4, m.durata) });
-      } else if (m.w / m.h < 1.15) {
-        coda.push(m);
-        svuota(false);
-      } else {
-        slides.push({ tipo: "foto", cap, media: m, durata: DUR.foto });
-      }
-    });
-    svuota(true);
-  });
+      });
+    }
 
-  // festa dell'associazione, dopo l'ultima uscita del 2026
-  if (DATI.festa) {
-    inizioCapitolo.push(slides.length);
-    slides.push({ tipo: "festa", durata: DUR.festa });
-  }
-
-  if (SOLO2027) { slides.length = 0; inizioCapitolo.length = 0; }
-  if (ATT.length) {
-    inizioCapitolo.push(slides.length);
-    slides.push({ tipo: "anno2027", durata: DUR.anno2027, sezione: 2027 });
-    ATT.forEach((a, k) => {
+    // festa dell'associazione, dopo l'ultima uscita del 2026
+    if (conFesta) {
       inizioCapitolo.push(slides.length);
-      slides.push({ tipo: "attivita", cap: a, numero: k + 1, durata: DUR.attivita, sezione: 2027 });
-    });
+      slides.push({ tipo: "festa", durata: DUR.festa });
+    }
+
+    if (con2027) {
+      inizioCapitolo.push(slides.length);
+      slides.push({ tipo: "anno2027", durata: DUR.anno2027, sezione: 2027 });
+      ATT.forEach((a, k) => {
+        inizioCapitolo.push(slides.length);
+        slides.push({ tipo: "attivita", cap: a, numero: k + 1, durata: DUR.attivita, sezione: 2027 });
+      });
+    }
+    if (p === "2027") slides.push({ tipo: "chiusura2027", durata: DUR.chiusura2027, sezione: 2027 });
+    else if (con2026) slides.push({ tipo: "outro", durata: DUR.outro });
   }
-  slides.push(SOLO2027 ? { tipo: "chiusura2027", durata: DUR.chiusura2027, sezione: 2027 } : { tipo: "outro", durata: DUR.outro });
+  sequenza(parte);
 
   // tutte le foto, per il mosaico
   const tutteFoto = uscite.flatMap(c => c.media.filter(m => !m.video).map(m => m.src));
@@ -724,6 +763,13 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
     const sf = el("div", "sfondo-sfocato");
     sf.style.backgroundImage = `url("${src}")`;
     return sf;
+  }
+
+  // in verticale: sfondo sfocato sotto i testi, che sfuma sopra il bordo basso della copertina
+  function sottoTesti(src) {
+    const v = el("div", "sotto-testi");
+    v.appendChild(sfondo(src));
+    return v;
   }
 
   function mosaico() {
@@ -1040,12 +1086,12 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
       const a = s.cap;
       const d = el("div", "slide capitolo attivita" + (s.numero % 2 ? "" : " destra"));
       d.style.setProperty("--serie", a.colore);
-      if (verticale) d.appendChild(sfondo(a.cover));
       const cornice = el("div", "cornice");
       const bg = img(a.cover, "riempi");
       if (a.fuoco != null) bg.style.objectPosition = `center ${a.fuoco}%`;
       cornice.appendChild(bg);
       d.appendChild(cornice);
+      if (verticale) d.appendChild(sottoTesti(a.cover));
       d.appendChild(el("div", "ombra-sx"));
       d.appendChild(el("div", "ombra-giu"));
       d.appendChild(el("div", "velo-serie"));
@@ -1123,12 +1169,12 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
     capitolo(s, ctx) {
       const cap = s.cap;
       const d = el("div", "slide capitolo");
-      if (verticale) d.appendChild(sfondo(cap.cover));   // sotto i testi, i colori della copertina
       const cornice = el("div", "cornice");
       const bg = img(cap.cover, "riempi");
       if (cap.fuoco != null) bg.style.objectPosition = `center ${cap.fuoco}%`;  // persone al centro
       cornice.appendChild(bg);
       d.appendChild(cornice);
+      if (verticale) d.appendChild(sottoTesti(cap.cover));   // sotto i testi, i colori della copertina
       d.appendChild(el("div", "ombra-sx"));
       d.appendChild(el("div", "ombra-giu"));
       d.appendChild(el("div", "numerone", String(s.numero).padStart(2, "0")));
@@ -1769,7 +1815,7 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
     if (s.tipo === "mese") aggiornaTempo(s.mese);
     Particelle.imposta(...(ctx.particelle || [null, 0]));
     if (s.tipo === "outro") Musica.finale();
-    if (s.tipo === "intro" || (SOLO2027 && s.tipo === "anno2027")) Musica.ciclo();
+    if (s === slides[0]) Musica.ciclo();   // inizio del giro (intro, apertura 2027 o festa)
 
     let ms = s.durata * 1000 * K;
     const conVideo = s.tipo === "video" || (s.tipo === "annuncio" && s.media.video);
@@ -1993,7 +2039,7 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
     }
     if (!avviata) {
       if (e.key === "s" || e.key === "S") { e.preventDefault(); apriPannello(); return; }
-      if (e.target.closest?.(".apri-imp") && (e.key === "Enter" || e.key === " ")) return;
+      if (e.target.closest?.(".apri-imp, .parti button") && (e.key === "Enter" || e.key === " ")) return;
       if (!["Shift", "Control", "Alt", "Meta", "Tab"].includes(e.key)) { e.preventDefault(); parti(); }
       return;
     }
@@ -2041,6 +2087,36 @@ body.verticale #impostazioni .piede .nota-imp { flex-basis: 100%; }
     const min = f => +(slides.filter(f).reduce((t, x) => t + x.durata + DT / 1000, 0) / 60).toFixed(1);
     return { "2026": min(x => x.sezione !== 2027), "2027": min(x => x.sezione === 2027), totale: min(() => true) };
   }
+  // pillole della schermata iniziale, con la durata di ogni parte
+  (function pillole() {
+    const box = avvio.querySelector(".parti");
+    const minuti = {};
+    for (const p of ORDINE_PARTI) {
+      if (!parteValida(p)) continue;
+      sequenza(p);
+      minuti[p] = slides.reduce((t, x) => t + x.durata, 0) / 60;   // le transizioni si sovrappongono al tempo delle slide
+    }
+    sequenza(parte);
+    const segna = () => box.querySelectorAll("button").forEach(b => b.setAttribute("aria-checked", b.dataset.parte === parte));
+    for (const p of ORDINE_PARTI.filter(q => q in minuti)) {
+      const b = el("button", null, `${esc(PARTI[p])}${p === "festa" ? "" : ` <small>· ${Math.round(minuti[p])} min</small>`}`);
+      b.type = "button";
+      b.dataset.parte = p;
+      b.setAttribute("role", "radio");
+      b.addEventListener("click", e => {
+        e.stopPropagation();   // scegliere non fa partire: si parte toccando il resto dello schermo
+        if (avviata || p === parte) return;
+        parte = p;
+        SOLO2027 = p === "2027";
+        try { localStorage.setItem(CHIAVE_PARTE, p); } catch (err) {}
+        sequenza(p);
+        aggiornaAvvio();
+        segna();
+      });
+      box.appendChild(b);
+    }
+    segna();
+  })();
   console.info("[presentazione] minuti", JSON.stringify(durata()), "slide 2027 da", slides.findIndex(x => x.sezione === 2027), "di", slides.length);
   window.presentazione = { slides, mostra, durata, musica: Musica, get indice() { return indice; }, get fps() { return window.__fps; } };
   if (params.has("autostart")) parti();
