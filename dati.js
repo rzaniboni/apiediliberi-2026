@@ -951,6 +951,12 @@ const DATI = {
   "w": 1680,
   "h": 944
  },
+ "finale": {
+  "src": "media/jolly.jpeg",
+  "w": 1080,
+  "h": 808,
+  "fuoco": 55
+ },
  "anno2027": {
   "attivita": [
    {
@@ -1391,8 +1397,8 @@ const DATI = {
     "tecnici": [
      "T"
     ],
-    "cover": "media/2026-02-17_08-22-08_UTC_10.jpg",
-    "fuoco": 64,
+    "cover": "media/capalbio_giardino_dei_tarocchi_WhatsApp_Image_2026-12-11_at_12.08.50.jpg",
+    "fuoco": 55,
     "pos": [
      847.2,
      -4242.0
@@ -1412,8 +1418,8 @@ const DATI = {
     "tecnici": [
      "E"
     ],
-    "cover": "media/fb_2026-07-18_tagliacozzo_19.jpg",
-    "fuoco": 81,
+    "cover": "media/monte_amiata_WhatsApp_Image_2026-12-11_at_12.13.08.jpg",
+    "fuoco": 50,
     "pos": [
      863.5,
      -4288.0
@@ -1479,9 +1485,36 @@ const DATI = {
     "testo": "regioni"
    },
    {
-    "numero": 4,
+    "numero": 7,
     "testo": "accompagnatori"
    }
+  ],
+  "guide": [
+   {
+    "nome": "Alessia",
+    "uscite": 7,
+    "colore": "#e3b23c"
+   },
+   {
+    "nome": "Jania",
+    "uscite": 7,
+    "colore": "#b8435f"
+   },
+   {
+    "nome": "Isabella",
+    "uscite": 10,
+    "colore": "#f08a3c"
+   },
+   {
+    "nome": "Luigi",
+    "uscite": 4,
+    "colore": "#6aa6ea"
+   }
+  ],
+  "nuove_guide": [
+   "Roberto",
+   "Massimiliano",
+   "Claudia"
   ]
  }
 };
